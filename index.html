@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador PRS 2027 - Baja California Sur</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#f2f2f2;color:#222}
+header{background:#fff;padding:18px 16px 16px;text-align:center;border-bottom:4px solid #4a1d6b}
+.logo{max-width:190px;width:100%;height:auto;display:block;margin:0 auto 6px}
+.header-sub{font-size:17px;font-weight:900;letter-spacing:1px;margin-top:6px}
+.btn-revista{display:inline-block;margin-top:12px;background:#ff3b30;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:18px;color:#4a1d6b}
+.btn{display:block;width:100%;text-align:left;background:#4a1d6b;color:#fff;border:0;padding:13px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.btn.gray{background:#333}
+.panel{display:none;padding:12px 0 2px}
+.panel.open{display:block}
+.rep-card{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}
+.rep-card b.partido{color:#4a1d6b;font-size:15px}
+.rep-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #eee}
+.rep-line:last-child{border:0}
+.rep-line span.lbl{font-size:12px;color:#888;font-weight:800}
+.rep-line span.nom{font-weight:700;text-align:right}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.sema{display:flex;gap:8px;align-items:center;font-weight:800}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dot.verde{background:#22c55e}.dot.amarillo{background:#facc15}.dot.rojo{background:#ef4444}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px}
+.cal-nav button{background:#4a1d6b;color:#fff;border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.cal-nav select{padding:9px;border-radius:10px;border:1px solid #ccc;font-weight:800;max-width:220px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}
+.cal-grid .dow{font-weight:800;color:#666}
+.day{background:#f8f8f8;border-radius:10px;padding:8px 2px;min-height:52px;cursor:pointer}
+.day.hoy{outline:2px solid #4a1d6b;font-weight:900}
+.day.eleccion{background:#ff3b30;color:#fff;font-weight:900}
+.day.fuera{opacity:.3}
+.day.ev-proceso{background:#4a1d6b;color:#fff;font-weight:800}
+.day.ev-precamp{background:#2563eb;color:#fff}
+.day.ev-convenio{background:#f97316;color:#fff;font-weight:900}
+.day.ev-registro{background:#eab308;color:#111;font-weight:800}
+.day.ev-camp{background:#16a34a;color:#fff}
+.day.ev-veda{background:#111;color:#fff}
+.day.ev-resolucion{background:#7c3aed;color:#fff;font-weight:800}
+.day small{display:block;font-size:9px;line-height:1.1;margin-top:2px}
+.count{font-size:28px;font-weight:900;color:#4a1d6b}
+select,button.sim{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:15px;margin-top:8px}
+button.sim{background:#ff3b30;color:#fff;border:0;font-weight:900;cursor:pointer}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}
+.alto{background:#16a34a}.medio{background:#eab308;color:#111}.bajo{background:#dc2626}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f5f0fa;color:#4a1d6b}
+.small{font-size:13px;color:#555;line-height:1.5}
+.official{background:#eef7ee;border:1px solid #c8e6c9;border-radius:10px;padding:12px}
+.warn{background:#fff7e6;border:1px solid #ffe08a;border-radius:10px;padding:12px;margin-top:10px}
+.fund{background:#f5f0fa;border:1px solid #d8c8e8;border-radius:10px;padding:12px;margin-top:10px}
+.fund b{color:#4a1d6b}
+.info-azul{background:#eaf2ff;border:1px solid #bcd3ff;border-radius:10px;padding:12px;margin-top:10px}
+.info-amarilla{background:#fff7cc;border:1px solid #ffe08a;border-radius:10px;padding:12px;margin-top:10px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.leyenda span{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.l-proceso{background:#4a1d6b}.l-precamp{background:#2563eb}.l-convenio{background:#f97316}.l-registro{background:#eab308;color:#111}.l-camp{background:#16a34a}.l-veda{background:#111}.l-eleccion{background:#ff3b30}.l-resolucion{background:#7c3aed}
+.evento-detalle{background:#f5f0fa;border-radius:10px;padding:12px;margin-top:10px}
+.prox{border:1px solid #ff3b30;border-radius:10px;padding:12px;margin-top:10px;background:#fff1f1}
+.fuente{font-size:12px;color:#555;margin-top:8px}
+.fuente a{color:#4a1d6b;font-weight:800}
+.footer-autor{background:#fff;border-top:3px solid #4a1d6b;padding:16px 12px;text-align:center;margin-top:6px}
+.footer-autor b{font-size:13px;letter-spacing:1px;color:#4a1d6b;display:block;line-height:1.5}
+.footer-autor span{font-size:11px;color:#888}
+.partidos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.partido-check{display:flex;gap:8px;align-items:center;background:#f8f8f8;border-radius:10px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+.partido-check input{width:18px;height:18px}
+.partido-check.sel{background:#f5f0fa;border:2px solid #4a1d6b}
+.partido-check.nuevo{border:2px dashed #eab308}
+.figura-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.figura-opt{border:2px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-weight:800}
+.figura-opt.sel{border-color:#4a1d6b;background:#f5f0fa}
+select.genero-cell{padding:8px;font-weight:800;border-radius:8px}
+td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
+.resultado-grande{border-radius:12px;padding:14px;font-weight:800;margin-top:12px}
+.resultado-grande.verde{background:#e6ffe6;border:2px solid #16a34a}
+.resultado-grande.amarillo{background:#fff7cc;border:2px solid #eab308}
+.resultado-grande.rojo{background:#ffe0e0;border:2px solid #dc2626}
+.paso-label{font-weight:900;color:#4a1d6b;margin-top:16px;display:block}
+.ficha{background:#fff;border:2px solid #4a1d6b;border-radius:12px;padding:14px;margin-top:12px}
+.ficha h3{margin:0 0 8px;color:#4a1d6b}
+/* REGISTRO DE ACCESO */
+#gate{position:fixed;inset:0;background:#4a1d6b;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.gate-box{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:420px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.gate-box img{max-width:150px;margin:0 auto 8px;display:block}
+.gate-box h2{margin:6px 0 4px}
+.gate-box p{font-size:13px;color:#555;line-height:1.5;margin:0 0 12px}
+.gate-box label{display:block;text-align:left;font-size:13px;font-weight:800;margin:10px 0 4px;color:#4a1d6b}
+.gate-box input,.gate-box select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px}
+.gate-box .aviso{font-size:11px;color:#777;text-align:left;margin-top:10px;line-height:1.4}
+.btn-entrar{width:100%;background:#ff3b30;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:14px}
+.btn-wp{width:100%;background:#25D366;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px;display:none}
+#appContenido{display:none}
+.bienvenida{background:#e6ffe6;border:1px solid #16a34a;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE REGISTRO -->
+<div id="gate">
+<div class="gate-box">
+<img src="logo-prs.png" alt="Logo PRS">
+<h2>SIMULADOR PRS 2027</h2>
+<p><b>Acceso controlado - Partido de Renovación Sudcaliforniana</b><br>Para consultar el programa, registre sus datos de contacto.</p>
+<label>Nombre completo *</label>
+<input type="text" id="regNombre" placeholder="Ejemplo: Juan Pérez López" autocomplete="name">
+<label>Correo electrónico *</label>
+<input type="email" id="regCorreo" placeholder="ejemplo@correo.com" autocomplete="email">
+<label>Teléfono celular *</label>
+<input type="tel" id="regTelefono" placeholder="612 123 4567" autocomplete="tel">
+<label>Municipio</label>
+<select id="regMunicipio"><option value="">Seleccione su municipio</option><option>La Paz</option><option>Los Cabos</option><option>Comondú</option><option>Mulegé</option><option>Loreto</option><option>Otro</option></select>
+<label>Cargo / Función</label>
+<select id="regCargo"><option value="">Seleccione una opción</option><option>Dirigencia Estatal</option><option>Dirigencia Municipal</option><option>Representante ante IEEBCS</option><option>Regidor / Síndico</option><option>Diputado</option><option>Equipo de Trabajo</option><option>Otro</option></select>
+<div style="text-align:left;margin-top:12px;font-size:13px"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;color:#333;margin:0"><input type="checkbox" id="regAcepta" style="width:18px;height:18px;margin-top:2px"> Acepto el aviso de privacidad. Mis datos serán utilizados únicamente para el registro de acceso a este programa institucional del PRS.</label></div>
+<div id="gateError" style="display:none;color:#dc2626;font-size:13px;font-weight:800;margin-top:10px"></div>
+<button class="btn-entrar" onclick="entrarPrograma()">ENTRAR AL SIMULADOR →</button>
+<button class="btn-wp" id="btnWp" onclick="enviarPorWhatsapp()">📲 ENVIAR MI REGISTRO POR WHATSAPP AL PRS</button>
+<div class="aviso"><b>Aviso de privacidad:</b> Los datos proporcionados serán tratados por el Partido de Renovación Sudcaliforniana exclusivamente para el control de acceso a este programa. No se comparten con terceros. Usted puede solicitar la rectificación o cancelación de sus datos a través de los canales oficiales del partido.</div>
+</div>
+</div>
+
+<div id="appContenido">
+<header>
+<img src="logo-prs.png" alt="Logo Partido de Renovación Sudcaliforniana" class="logo">
+<div class="header-sub">SIMULADOR 2027 - ALCALDÍAS Y DIPUTACIONES - BAJA CALIFORNIA SUR</div>
+<a class="btn-revista" href="https://prsbcs.org.mx/revista-digital/" target="_blank">📖 REVISTA DIGITAL</a>
+</header>
+<div class="wrap">
+<div id="saludoUsuario"></div>
+
+<div class="card">
+<h2>📅 CALENDARIO OFICIAL - IEEBCS-CG080-OCTUBRE-2026</h2>
+<div class="calendar-head"><div><div class="count" id="dias">--</div><div class="small">DÍAS PARA LA ELECCIÓN - 6 DE JUNIO DE 2027</div></div><div class="sema"><span class="dot" id="dot"></span><span id="semaTexto">SEMÁFORO</span></div></div>
+<div id="avisos"></div>
+<div class="cal-nav"><button onclick="cambiarMes(-1)">◀ ANTERIOR</button><select id="mesSelect" onchange="irAMes(this.value)"></select><button onclick="cambiarMes(1)">SIGUIENTE ▶</button></div>
+<div style="text-align:center;font-weight:900;margin:4px 0" id="tituloMes"></div>
+<div class="cal-grid" id="cal"></div>
+<div class="leyenda"><span class="l-proceso">PROCESO</span><span class="l-precamp">PRECAMPAÑA</span><span class="l-convenio">CONVENIO</span><span class="l-resolucion">RESOLUCIÓN</span><span class="l-registro">REGISTRO</span><span class="l-camp">CAMPAÑA</span><span class="l-veda">VEDA</span><span class="l-eleccion">ELECCIÓN</span></div>
+<div class="evento-detalle" id="detalleDia">Seleccione un día del calendario para consultar las actividades y su fundamento.</div>
+<div style="margin-top:12px"><b>ACTIVIDADES RELEVANTES - IEEBCS-CG080:</b><table><tr><th>Fecha</th><th>Actividad</th><th>Fundamento</th></tr><tr><td><b>01 DIC 2026</b></td><td>Inicio del Proceso Electoral</td><td>Art. 84, numeral 3 LIPEBCS</td></tr><tr><td><b>01 DIC 2026 - 04 ENE 2027</b></td><td>Convenio de Coalición</td><td>Arts. 87, 88, 91, 92 LGPP; Art. 86, numeral 1, fracción VII, inciso a), Art. 189, numeral 2 LIPEBCS</td></tr><tr><td><b>11 DIC 2026 - 14 ENE 2027</b></td><td>Resolución de Coaliciones</td><td>Art. 92, numeral 3 LGPP</td></tr><tr><td><b>01 DIC 2026 - 16 MAR 2027</b></td><td>Convenio de Candidatura Común</td><td>Art. 186, numeral 1 LIPEBCS</td></tr><tr><td><b>04 ENE - 12 FEB 2027</b></td><td>Precampaña</td><td>Art. 86, fracción VII, inciso b) LIPEBCS</td></tr><tr><td><b>22 - 31 MAR 2027</b></td><td>Registro de Candidaturas</td><td>Art. 114 LIPEBCS</td></tr><tr><td><b>03 ABR 2027</b></td><td>Aprobación de Candidaturas</td><td>Art. 120, párrafo 2 LIPEBCS</td></tr><tr><td><b>04 ABR - 02 JUN 2027</b></td><td>Campaña</td><td>Art. 133 LIPEBCS</td></tr><tr><td><b>02 - 06 JUN 2027</b></td><td>Veda Electoral</td><td>Art. 133, numerales 4 y 6 LIPEBCS</td></tr><tr><td><b>06 JUN 2027</b></td><td>Jornada Electoral</td><td>Art. 208 LEGIPE</td></tr></table></div>
+</div>
+
+<div class="card">
+<span class="paso-label">1. ¿Coalición o Candidatura Común?</span>
+<select id="figuraSelect" onchange="cambiarFigura(this.value)">
+<option value="COALICIÓN">1 = COALICIÓN - Todos en un solo recuadro - Con compromisos posteriores</option>
+<option value="CANDIDATURA COMÚN">2 = CANDIDATURA COMÚN - Todos en un solo recuadro - EN PUERTA</option>
+</select>
+<div class="info-azul" id="explicaFigura"><b>CANDIDATURA COMÚN - EN PUERTA - LIPEBCS Art. 3:</b> SIN mediar coalición. NO hay compromisos posteriores. UN SOLO RECUADRO. Cada partido conserva SU plataforma. <b>Nota:</b> Por confirmar: Iniciativa para eliminarla, aún no aprobada.</div>
+
+<span class="paso-label">1. ¿Alcaldía o Diputación?</span>
+<select id="cargo" onchange="cambiarCargo()">
+<option value="ALCALDIA">ALCALDÍA - Por MUNICIPIO - 5 municipios</option>
+<option value="DIPUTACION">DIPUTACIÓN - Por DISTRITO - 16 distritos</option>
+</select>
+<div class="info-amarilla" id="explicaCargo"><b>ALCALDÍA - Por MUNICIPIO - 5 municipios. Mínimo 2 mujeres + 2 hombres. 5ta por ALTERNANCIA.</b><br>Fundamento: Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos de Paridad PLE 2026-2027.</div>
+
+<div id="selectorMunicipio" style="display:block">
+<span class="paso-label">2. Elija municipio - Para ALCALDÍA:</span>
+<select id="muni">
+<option value="Los Cabos">Los Cabos - Votación Válida Emitida 129,323</option>
+<option value="La Paz">La Paz - Votación Válida Emitida 124,766</option>
+<option value="Comondú">Comondú - Votación Válida Emitida 28,082</option>
+<option value="Mulegé">Mulegé - Votación Válida Emitida 24,604</option>
+<option value="Loreto">Loreto - Votación Válida Emitida 9,177</option>
+</select>
+</div>
+
+<div id="selectorDistrito" style="display:none">
+<span class="paso-label">2. Elija distrito - Para DIPUTACIÓN:</span>
+<select id="distrito" onchange="cambiarDistrito()">
+<option value="1">Distrito 01 - Dinámico - Acción Afirmativa Indígena</option>
+<option value="2">Distrito 02</option>
+<option value="3">Distrito 03</option>
+<option value="4">Distrito 04</option>
+<option value="5">Distrito 05</option>
+<option value="6">Distrito 06 - Dinámico - Acción Afirmativa Indígena</option>
+<option value="7">Distrito 07</option>
+<option value="8">Distrito 08 - Dinámico - Acción Afirmativa Indígena</option>
+<option value="9">Distrito 09 - Acción Afirmativa Afromexicana</option>
+<option value="10">Distrito 10</option>
+<option value="11">Distrito 11 - Dinámico - Acción Afirmativa Indígena</option>
+<option value="12">Distrito 12</option>
+<option value="13">Distrito 13</option>
+<option value="14">Distrito 14</option>
+<option value="15">Distrito 15</option>
+<option value="16">Distrito 16 - Acción Afirmativa Afromexicana</option>
+</select>
+<div class="info-azul" id="explicaDistrito"><b>Distrito 01 - Dinámico.</b> Los distritos dinámicos 01, 06, 08 y 11 son los espacios previstos para las 2 fórmulas de Acción Afirmativa Indígena. Los distritos 09 y 16 son los espacios previstos para 1 fórmula de Acción Afirmativa Afromexicana. <b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento.</b></div>
+</div>
+
+<span class="paso-label">3. Seleccione los partidos que integrarán la Coalición o Candidatura Común:</span>
+<div class="small">Seleccione los partidos para conformar la figura electoral. Los partidos de nuevo registro participan de manera individual en su primera elección.</div>
+<div class="partidos-grid" id="partidosGrid"></div>
+<div style="margin-top:10px"><b>Figura integrada por:</b> <span id="alianzaArmada">Sin selección - Seleccione al menos 2 partidos</span></div>
+<div id="alertaNuevos"></div>
+
+<button class="sim" onclick="simular()">SIMULAR BLOQUES DE COMPETITIVIDAD</button>
+<div id="resultado" style="margin-top:12px"></div>
+<div id="tablaGenero" style="margin-top:14px"></div>
+<div id="fichaTrazabilidad"></div>
+</div>
+
+<div class="card" id="cardValidacion" style="display:none">
+<h2>RESULTADO DE LA VALIDACIÓN DE PARIDAD Y BLOQUES DE COMPETITIVIDAD</h2>
+<div id="validacionFinal"></div>
+<div class="small" style="margin-top:10px"><b>Marco normativo aplicable:</b><br>Paridad horizontal, vertical y transversal - Arts. 103, 106, 107, 108 LIPEBCS - Art. 6 Lineamientos.<br>Se puede exceder la paridad para asignar un mayor número de espacios a mujeres - Art. 9 Lineamientos.<br>En ningún caso se admitirán criterios que tengan como resultado que alguno de los géneros le sea asignado exclusivamente a distritos o municipios donde se obtuvo la votación más baja - Art. 3, numeral 5 LGPP - Art. 15 Lineamientos.<br>Sustituciones únicamente del mismo género - Art. 14 Lineamientos.</div>
+</div>
+
+<div class="card">
+<h2>FUNDAMENTO LEGAL - PARIDAD E INCLUSIÓN</h2>
+<div class="fund"><b>Paridad:</b> Arts. 103, 106, 107, 108 LIPEBCS - Art. 6 Lineamientos. 50% mujeres y 50% hombres - Art. 8 Lineamientos.</div>
+<div class="fund"><b>Excedente de paridad:</b> Se puede exceder la paridad para asignar un mayor número de espacios a mujeres - Art. 9 Lineamientos.</div>
+<div class="fund"><b>Alternancia Ayuntamientos:</b> 2 mujeres + 2 hombres + 1 impar por alternancia - Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos.</div>
+<div class="fund"><b>Alternancia Diputaciones:</b> Distritos impares encabezados por mujeres - Art. 18 Lineamientos.</div>
+<div class="fund"><b>Bloques de Competitividad Ayuntamientos:</b> 2 bloques - Alto / Bajo - Art. 108 LIPEBCS, Art. 31 Reglamento, Art. 17 Lineamientos.</div>
+<div class="fund"><b>Bloques de Competitividad Diputaciones:</b> 3 bloques - Alto / Medio / Bajo - Art. 103 LIPEBCS, Art. 29 Reglamento, Art. 16 Lineamientos.</div>
+<div class="fund"><b>Partidos de nuevo registro:</b> Los partidos de nueva creación no podrán convenir coaliciones ni candidaturas comunes en la primera elección en la que participen - Art. 87, numeral 2 LGPP y Art. 85 LIPEBCS. Aplica para SOMOS y PAZ en el Proceso Electoral Local 2026-2027.</div>
+</div>
+
+<div class="card">
+<h2>CONSERVACIÓN DE REGISTRO - PARTIDO DE RENOVACIÓN SUDCALIFORNIANA - IEEBCS-CG050</h2>
+<div class="official"><b>El Partido de Renovación Sudcaliforniana conserva su registro.</b><br>Padrón Electoral: 614,322 - 0.26% requerido: 1,598 afiliaciones válidas - PRS: <b>2,644 afiliaciones válidas</b><br><b>Fundamento:</b> Art. 41 Constitución Política de los Estados Unidos Mexicanos, Art. 10, 25 LGPP, Art. 104 LGIPE, Art. 12 y 18 LIPEBCS.</div>
+</div>
+
+<div class="card">
+<button class="btn" onclick="document.getElementById('reps').classList.toggle('open')">REPRESENTANTES ANTE EL CONSEJO GENERAL DEL IEEBCS ▼</button>
+<div class="panel" id="reps">
+<div class="small" style="margin-bottom:10px">Fuente: IEEBCS - Actualización: 17/11/2026</div>
+<div class="rep-card"><b class="partido">PAN</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Herminio Corral Estrada</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">María de los Ángeles Perdomo Marín</span></div></div>
+<div class="rep-card"><b class="partido">PRI</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Arely Amador Aldaco</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Roxana Jazmín Higuera Espinosa</span></div></div>
+<div class="rep-card"><b class="partido">PT</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Francisco Martín Márquez Hernández</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Kevin Contreras Moreno</span></div></div>
+<div class="rep-card"><b class="partido">PVEM</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Juan Francisco Chiapa Díaz</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jesús Alberto Alvarado Aragón</span></div></div>
+<div class="rep-card"><b class="partido">MOVIMIENTO CIUDADANO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Héctor Daniel Guido Aguilar</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Rosa Aurora Cannet Espinoza</span></div></div>
+<div class="rep-card" style="border:2px solid #4a1d6b"><b class="partido">PARTIDO DE RENOVACIÓN SUDCALIFORNIANA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Román Cobian Villalobos</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Brithany Xiomara Regalado Pacheco</span></div></div>
+<div class="rep-card"><b class="partido">MORENA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Rubén Atillio Perea de la Peña</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Manuel Antonio Álvarez Urías</span></div></div>
+<div class="rep-card"><b class="partido">HUMANISTA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Tomás Frank Flores Gameros</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jesús Montoya Turrillas</span></div></div>
+<div class="rep-card"><b class="partido">NUEVA ALIANZA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Javier Lizárraga Niebla</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Pedro Daniel Rendón Dueñas</span></div></div>
+<div class="rep-card"><b class="partido">FUERZA POR MÉXICO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Enrique Figueroa Velázquez</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jovanni Jesús Barrón Collazo</span></div></div>
+<div class="rep-card"><b class="partido">MOVIMIENTO LABORISTA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Jennifer de la Toba Fregoso</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Fernando de la Toba Fregoso</span></div></div>
+<div class="rep-card"><b class="partido">PRD</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Santos Joel Landa</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Víctor Manuel Lizárraga</span></div></div>
+<div class="rep-card" style="border:2px dashed #eab308"><b class="partido">SOMOS - PARTIDO DE NUEVO REGISTRO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Guillermo Manuel Porras González</span></div></div>
+<div class="rep-card" style="border:2px dashed #eab308"><b class="partido">PAZ - PARTIDO DE NUEVO REGISTRO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Luis Enrique Razo Marquez</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Chelsea Camila Montaño Núñez</span></div></div>
+</div>
+</div>
+
+<div class="card">
+<button class="btn gray" onclick="document.getElementById('origen').classList.toggle('open')">FUENTE DE LA INFORMACIÓN ▼</button>
+<div class="panel" id="origen">
+<div class="official"><b>Matriz Original 2024 - Votación Válida Emitida = Total - Votos Nulos - Candidaturas No Registradas:</b><br><br>
+<b>Mulegé:</b> JUNTOS 12,077 - SIGAMOS 11,008 - MC 517 - FXM 1,002 - ML 0 - NO REG 35 - NULOS 944 - TOTAL 25,583 - <b>VEE 24,604</b><br>
+<b>Loreto:</b> JUNTOS 4,153 - SIGAMOS 4,823 - MC 138 - FXM 62 - ML 0 - NO REG 1 - NULOS 236 - TOTAL 9,414 - <b>VEE 9,177</b><br>
+<b>Comondú:</b> JUNTOS 3,609 - SIGAMOS 16,818 - MC 5,957 - FXM 559 - ML 1,112 - NO REG 10 - NULOS 1,151 - TOTAL 29,243 - <b>VEE 28,082</b><br>
+<b>La Paz:</b> JUNTOS 51,096 - SIGAMOS 61,284 - MC 7,588 - FXM 2,597 - ML 2,201 - NO REG 96 - NULOS 3,856 - TOTAL 128,718 - <b>VEE 124,766</b><br>
+<b>Los Cabos:</b> JUNTOS 47,622 - SIGAMOS 60,242 - MC 7,164 - FXM 8,726 - ML 5,569 - NO REG 146 - NULOS 4,503 - TOTAL 133,972 - <b>VEE 129,323</b>
+</div>
+<div class="warn"><b>Nota metodológica - Lectura obligatoria para la presentación:</b><br><b>1. Dato oficial:</b> Votación por coalición 2024 (JUNTOS y SIGAMOS) y votación propia de MC, FXM y ML. Fuente: Actas de cómputo y Matriz Original del ejercicio de bloques de competitividad.<br><b>2. Dato estimativo de trabajo:</b> Distribución por partido al interior de cada coalición, en tanto el IEEBCS emite el acta de cómputo por partido político individual. JUNTOS: PAN 25%, PRI 25%, PRD 30%, PRS 10%, HUMANISTA 10%. SIGAMOS: MORENA 58%, PT 18%, PVEM 13%, NABCS 11%.<br><b>3. Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio).<br><b>4. Ordenamiento:</b> Los 5 municipios se ordenan de mayor a menor % VEE propio de la figura. Los 3 primeros integran el Bloque ALTO, los 2 últimos el Bloque BAJO. Fundamento: Art. 108 LIPEBCS, Art. 31 Reglamento, Art. 17 Lineamientos.<br><b>5. Naturaleza del instrumento:</b> Ejercicio de simulación para la toma de decisiones. No sustituye la determinación oficial de bloques que emita el IEEBCS.</div>
+</div>
+</div>
+</div>
+<div class="footer-autor">
+<b>VICTOR REGALADO HERRERA • PRESIDENTE DEL COMITÉ DIRECTIVO ESTATAL • AUTOR DEL PROGRAMA</b>
+<span>SIMULADOR PRS 2027 - BCS • Fuentes: IEEBCS-CG050, IEEBCS-CG080, Lineamientos de Paridad e Inclusión PLE 2026-2027 • Todos los derechos reservados</span>
+</div>
+</div>
+<script>
+let registroActual=null;
+let ultimoRegistro=null;
+function validarEmail(c){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);}
+function entrarPrograma(){
+  let nombre=document.getElementById("regNombre").value.trim();
+  let correo=document.getElementById("regCorreo").value.trim();
+  let tel=document.getElementById("regTelefono").value.trim();
+  let muni=document.getElementById("regMunicipio").value;
+  let cargo=document.getElementById("regCargo").value;
+  let acepta=document.getElementById("regAcepta").checked;
+  let err=document.getElementById("gateError");
+  if(!nombre || nombre.length<5){err.style.display="block";err.textContent="Capture su nombre completo.";return;}
+  if(!validarEmail(correo)){err.style.display="block";err.textContent="Capture un correo válido.";return;}
+  let telLimpio=tel.replace(/\D/g,"");
+  if(telLimpio.length<10){err.style.display="block";err.textContent="Capture su celular a 10 dígitos.";return;}
+  if(!acepta){err.style.display="block";err.textContent="Debe aceptar el aviso de privacidad para continuar.";return;}
+  err.style.display="none";
+  registroActual={nombre,correo,telefono:tel,municipio:muni,cargo,fecha:new Date().toLocaleString("es-MX")};
+  ultimoRegistro=registroActual;
+  try{localStorage.setItem("prs_registro",JSON.stringify(registroActual)); let lista=JSON.parse(localStorage.getItem("prs_registros")||"[]"); lista.push(registroActual); localStorage.setItem("prs_registros",JSON.stringify(lista));}catch(e){}
+  document.getElementById("gate").style.display="none";
+  document.getElementById("appContenido").style.display="block";
+  document.getElementById("saludoUsuario").innerHTML=`<div class="bienvenida">Bienvenido(a), <b>${nombre}</b> - ${muni?muni+" - ":""}${cargo?cargo:""} | Correo: ${correo} | Celular: ${tel} <span style="float:right;cursor:pointer" onclick="salirPrograma()">Salir ✕</span></div>`;
+  document.getElementById("btnWp").style.display="block";
+  window.scrollTo(0,0);
+}
+function enviarPorWhatsapp(){
+  if(!ultimoRegistro) return;
+  // CAMBIE ESTE NÚMERO POR EL WHATSAPP OFICIAL DEL PRS - Formato: 5216121234567
+  let numeroPRS="5216122009114";
+  let msg=`Nuevo registro - Simulador PRS 2027:%0A• Nombre: ${encodeURIComponent(ultimoRegistro.nombre)}%0A• Correo: ${encodeURIComponent(ultimoRegistro.correo)}%0A• Celular: ${encodeURIComponent(ultimoRegistro.telefono)}%0A• Municipio: ${encodeURIComponent(ultimoRegistro.municipio||"No indicado")}%0A• Cargo: ${encodeURIComponent(ultimoRegistro.cargo||"No indicado")}%0A• Fecha: ${encodeURIComponent(ultimoRegistro.fecha)}`;
+  window.open(`https://wa.me/${numeroPRS}?text=${msg}`,"_blank");
+}
+function salirPrograma(){
+  try{localStorage.removeItem("prs_registro");}catch(e){}
+  document.getElementById("appContenido").style.display="none";
+  document.getElementById("gate").style.display="flex";
+  document.getElementById("btnWp").style.display="none";
+}
+(function(){
+  try{
+    let guardado=JSON.parse(localStorage.getItem("prs_registro")||"null");
+    if(guardado && guardado.nombre){
+      document.getElementById("regNombre").value=guardado.nombre;
+      document.getElementById("regCorreo").value=guardado.correo||"";
+      document.getElementById("regTelefono").value=guardado.telefono||"";
+      document.getElementById("regMunicipio").value=guardado.municipio||"";
+      document.getElementById("regCargo").value=guardado.cargo||"";
+    }
+  }catch(e){}
+})();
+
+let figura="COALICIÓN";
+function cambiarFigura(v){
+  figura=v;
+  let el=document.getElementById("explicaFigura");
+  if(v==="COALICIÓN"){
+    el.innerHTML=`<b>COALICIÓN - LIPEBCS Art. 86, numeral 1, fracción VII, inciso a):</b> Unión temporal mediante convenio. Postulación de las mismas candidaturas. Plazo para presentar convenio: <b>01 DIC 2026 - 04 ENE 2027</b>. Fundamento: Arts. 87, 88, 91, 92 LGPP.`;
+  } else {
+    el.innerHTML=`<b>CANDIDATURA COMÚN - EN PUERTA - LIPEBCS Art. 3:</b> SIN mediar coalición. NO hay compromisos posteriores. UN SOLO RECUADRO. Cada partido conserva SU plataforma. Plazo para presentar convenio: <b>01 DIC 2026 - 16 MAR 2027</b>. Fundamento: Art. 186, numeral 1 LIPEBCS. <b>Nota:</b> Por confirmar: Iniciativa para eliminarla, aún no aprobada.`;
+  }
+  validarNuevos();
+}
+function cambiarCargo(){
+  let c=document.getElementById("cargo").value;
+  let m=document.getElementById("selectorMunicipio");
+  let d=document.getElementById("selectorDistrito");
+  let exp=document.getElementById("explicaCargo");
+  if(c==="ALCALDIA"){
+    m.style.display="block"; d.style.display="none";
+    exp.innerHTML=`<b>ALCALDÍA - Por MUNICIPIO - 5 municipios. Mínimo 2 mujeres + 2 hombres. 5ta por ALTERNANCIA.</b><br>Fundamento: Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos de Paridad PLE 2026-2027.`;
+  } else {
+    m.style.display="none"; d.style.display="block";
+    exp.innerHTML=`<b>DIPUTACIÓN - Por DISTRITO - 16 distritos. Bloques: Alto / Medio / Bajo. Distritos impares encabezados por mujeres.</b><br>Fundamento: Art. 103 LIPEBCS, Art. 29 Reglamento, Art. 16 y Art. 18 Lineamientos de Paridad PLE 2026-2027.`;
+    cambiarDistrito();
+  }
+}
+function cambiarDistrito(){
+  let d=document.getElementById("distrito").value;
+  let el=document.getElementById("explicaDistrito");
+  let dinamicos=["1","6","8","11"];
+  let afro=["9","16"];
+  let impar=parseInt(d)%2==1;
+  let texto=`<b>Distrito ${d}.</b> `;
+  if(dinamicos.includes(d)) texto+=`Distrito Dinámico. Espacio previsto para Acción Afirmativa Indígena. `;
+  if(afro.includes(d)) texto+=`Espacio previsto para Acción Afirmativa Afromexicana. `;
+  texto+= impar ? `Distrito impar: Encabezado por mujer. ` : `Distrito par. `;
+  texto+=`<b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento.</b>`;
+  el.innerHTML=texto;
+}
+const vee={"Los Cabos":129323,"La Paz":124766,"Comondú":28082,"Mulegé":24604,"Loreto":9177};
+const juntos={"Los Cabos":47622,"La Paz":51096,"Comondú":3609,"Mulegé":12077,"Loreto":4153};
+const sigamos={"Los Cabos":60242,"La Paz":61284,"Comondú":16818,"Mulegé":11008,"Loreto":4823};
+const votosPartido={
+"PAN":{muni:"JUNTOS", pct:0.25, origen:"Estimación - 25% de JUNTOS"},
+"PRI":{muni:"JUNTOS", pct:0.25, origen:"Estimación - 25% de JUNTOS"},
+"PRD":{muni:"JUNTOS", pct:0.30, origen:"Estimación - 30% de JUNTOS"},
+"PRS":{muni:"JUNTOS", pct:0.10, origen:"Estimación - 10% de JUNTOS"},
+"HUMANISTA":{muni:"JUNTOS", pct:0.10, origen:"Estimación - 10% de JUNTOS"},
+"MORENA":{muni:"SIGAMOS", pct:0.58, origen:"Estimación - 58% de SIGAMOS"},
+"PT":{muni:"SIGAMOS", pct:0.18, origen:"Estimación - 18% de SIGAMOS"},
+"PVEM":{muni:"SIGAMOS", pct:0.13, origen:"Estimación - 13% de SIGAMOS"},
+"NABCS":{muni:"SIGAMOS", pct:0.11, origen:"Estimación - 11% de SIGAMOS"},
+"MC":{directo:{"Los Cabos":7164,"La Paz":7588,"Comondú":5957,"Mulegé":517,"Loreto":138}, origen:"Oficial - Votación propia 2024"},
+"FXM":{directo:{"Los Cabos":8726,"La Paz":2597,"Comondú":559,"Mulegé":1002,"Loreto":62}, origen:"Oficial - Votación propia 2024"},
+"ML":{directo:{"Los Cabos":5569,"La Paz":2201,"Comondú":1112,"Mulegé":0,"Loreto":0}, origen:"Oficial - Votación propia 2024"},
+"SOMOS":{directo:{"Los Cabos":0,"La Paz":0,"Comondú":0,"Mulegé":0,"Loreto":0}, nuevo:true, origen:"Sin votación 2024 - Partido nuevo"},
+"PAZ":{directo:{"Los Cabos":0,"La Paz":0,"Comondú":0,"Mulegé":0,"Loreto":0}, nuevo:true, origen:"Sin votación 2024 - Partido nuevo"}
+};
+const partidosLista=["PAN","PRI","PRD","PRS","HUMANISTA","MORENA","PT","PVEM","NABCS","MC","FXM","ML","SOMOS","PAZ"];
+let seleccionados=new Set();
+let bloquesActual=[];
+let generosUsuario={};
+function validarNuevos(){
+  let nuevos=Array.from(seleccionados).filter(p=>votosPartido[p].nuevo);
+  let div=document.getElementById("alertaNuevos");
+  if(nuevos.length>0 && seleccionados.size>1){
+    div.innerHTML=`<div class="resultado-grande rojo">OBSERVACIÓN - PARTIDO DE NUEVO REGISTRO EN ${figura}<br>${nuevos.join(", ")} es partido de nuevo registro y no puede convenir ${figura} en su primera elección. Debe participar de manera individual.<br><b>Fundamento: Art. 87, numeral 2 LGPP y Art. 85 LIPEBCS.</b></div>`;
+    return false;
+  } else if(nuevos.length>0 && seleccionados.size==1){
+    div.innerHTML=`<div class="warn"><b>${nuevos[0]} es partido de nuevo registro, participa de manera individual.</b> Fundamento: Art. 87, numeral 2 LGPP.</div>`;
+    return true;
+  } else {
+    div.innerHTML=``;
+    return true;
+  }
+}
+function renderPartidos(){
+  let grid=document.getElementById("partidosGrid");
+  grid.innerHTML="";
+  partidosLista.forEach(p=>{
+    let div=document.createElement("div");
+    let esNuevo=votosPartido[p].nuevo;
+    div.className="partido-check"+(seleccionados.has(p)?" sel":"")+(esNuevo?" nuevo":"");
+    div.innerHTML=`<input type="checkbox" ${seleccionados.has(p)?"checked":""}> ${p}${esNuevo?" - NUEVO":""}`;
+    div.onclick=()=>{
+      if(seleccionados.has(p)) seleccionados.delete(p); else seleccionados.add(p);
+      renderPartidos();
+    };
+    grid.appendChild(div);
+  });
+  document.getElementById("alianzaArmada").textContent=seleccionados.size==0?"Sin selección - Seleccione al menos 2 partidos":Array.from(seleccionados).join(" + ")+" en "+figura;
+  validarNuevos();
+}
+renderPartidos();
+function votosDePartido(p, muni){
+  let info=votosPartido[p];
+  if(info.directo) return info.directo[muni]||0;
+  if(info.muni==="JUNTOS") return juntos[muni]*info.pct;
+  if(info.muni==="SIGAMOS") return sigamos[muni]*info.pct;
+  return 0;
+}
+function detalleSuma(muni){
+  let partes=[];
+  seleccionados.forEach(p=>{
+    let v=votosDePartido(p, muni);
+    partes.push(`${p} ${Math.round(v).toLocaleString()} (${votosPartido[p].origen})`);
+  });
+  return partes.join(" + ");
+}
+function simular(){
+  let cargo=document.getElementById("cargo").value;
+  if(!validarNuevos()){
+    document.getElementById("resultado").innerHTML=`<div class="resultado-grande rojo">No es posible simular la figura con un partido de nuevo registro integrado. Retire el partido de nuevo registro para continuar.</div>`;
+    document.getElementById("tablaGenero").innerHTML=``;
+    document.getElementById("fichaTrazabilidad").innerHTML=``;
+    document.getElementById("cardValidacion").style.display="none";
+    return;
+  }
+  if(seleccionados.size<2){
+    document.getElementById("resultado").innerHTML=`<div class="warn"><b>Para conformar ${figura} se requieren al menos 2 partidos políticos.</b></div>`;
+    return;
+  }
+  if(cargo==="DIPUTACION"){
+    let d=document.getElementById("distrito").value;
+    let lista=Array.from(seleccionados).join(" + ");
+    let impar=parseInt(d)%2==1;
+    let dinamicos=["1","6","8","11"];
+    let afro=["9","16"];
+    let accion=dinamicos.includes(d) ? "Acción Afirmativa Indígena - Formato AAGAP obligatorio - Art. 19 Lineamientos." : afro.includes(d) ? "Acción Afirmativa Afromexicana - Art. 20 Lineamientos." : "Sin acción afirmativa específica para este distrito, salvo lo previsto en los Lineamientos.";
+    document.getElementById("resultado").innerHTML=`<div style="border:1px solid #eee;border-radius:10px;padding:12px"><b>Distrito ${d} - ${figura}</b><br><b>Figura integrada por:</b> ${lista}<br><b>Género sugerido:</b> ${impar?"Mujer - Distrito impar encabezado por mujer - Art. 18 Lineamientos.":"Hombre o Mujer conforme a la alternancia y a los bloques."}<br><b>${accion}</b><br><br><div class="warn"><b>Nota:</b> Los bloques de competitividad por distrito se determinarán con la votación válida emitida por distrito, conforme a la información oficial del IEEBCS.</div></div>`;
+    document.getElementById("tablaGenero").innerHTML=``;
+    document.getElementById("fichaTrazabilidad").innerHTML=``;
+    document.getElementById("cardValidacion").style.display="none";
+    return;
+  }
+  let muni=document.getElementById("muni").value;
+  let arr=[];
+  for(let m in vee){
+    let total=0;
+    seleccionados.forEach(p=>{ total+=votosDePartido(p,m); });
+    let pct=total/vee[m]*100;
+    arr.push({m,votos:total,pct});
+  }
+  arr.sort((a,b)=>b.pct-a.pct);
+  arr.forEach((o,i)=>{o.bloque=i<3?"ALTO":"BAJO"; o.pos=i+1;});
+  bloquesActual=arr;
+  generosUsuario={};
+  let alto=arr.filter(x=>x.bloque=="ALTO");
+  let bajo=arr.filter(x=>x.bloque=="BAJO");
+  generosUsuario[alto[0].m]="Mujer";
+  generosUsuario[alto[1].m]="Mujer";
+  generosUsuario[alto[2].m]="Hombre";
+  generosUsuario[bajo[0].m]="Mujer";
+  generosUsuario[bajo[1].m]="Hombre";
+  let lista=Array.from(seleccionados).join(" + ");
+  let esEstimacion=Array.from(seleccionados).some(p=>!votosPartido[p].directo);
+  document.getElementById("resultado").innerHTML=`<div style="border:1px solid #eee;border-radius:10px;padding:12px"><b>Municipio seleccionado para consulta: ${muni}</b><br><b>Figura integrada por:</b> ${lista} en ${figura}<br><b>Votación de la figura en ${muni}:</b> ${Math.round(arr.find(x=>x.m==muni).votos).toLocaleString()} ${esEstimacion?"(Estimación - Ver ficha de trazabilidad)":""} - ${arr.find(x=>x.m==muni).pct.toFixed(2)}% de la Votación Válida Emitida - Bloque ${arr.find(x=>x.m==muni).bloque}<br><div class="small">En la tabla siguiente se presenta la propuesta de distribución de género por municipio. La distribución puede ser modificada en cada municipio.</div></div>`;
+  renderTablaGenero();
+  renderFicha();
+}
+function renderTablaGenero(){
+  if(bloquesActual.length==0) return;
+  let html=`<h2>DISTRIBUCIÓN DE GÉNERO POR MUNICIPIO - PROPUESTA</h2><div class="small">La columna "Propuesta" corresponde a la distribución sugerida conforme a bloques y paridad. La columna "Asignación" puede ser modificada por el usuario. La ficha de trazabilidad que se presenta debajo explica el origen de cada cifra.</div><table><tr><th>#</th><th>Municipio</th><th>Votación de la figura</th><th>% VEE</th><th>Bloque</th><th>Propuesta</th><th>Asignación</th><th>Observación por municipio</th></tr>`;
+  bloquesActual.forEach((x,i)=>{
+    if(!x.sugerido) x.sugerido=generosUsuario[x.m];
+    let tu=generosUsuario[x.m];
+    let estado=estadoFila(x.m, tu);
+    html+=`<tr><td>${i+1}</td><td><b>${x.m}</b></td><td>${Math.round(x.votos).toLocaleString()}</td><td>${x.pct.toFixed(2)}%</td><td><span class="badge ${x.bloque=="ALTO"?"alto":"bajo"}">${x.bloque}</span></td><td>${x.sugerido}</td><td><select class="genero-cell" onchange="cambiarGenero('${x.m}', this.value)"><option value="Mujer" ${tu=="Mujer"?"selected":""}>Mujer</option><option value="Hombre" ${tu=="Hombre"?"selected":""}>Hombre</option></select></td><td class="${estado.clase}"><b>${estado.texto}</b></td></tr>`;
+  });
+  html+=`</table>`;
+  document.getElementById("tablaGenero").innerHTML=html;
+  renderValidacion();
+}
+function renderFicha(){
+  let lista=Array.from(seleccionados).join(" + ");
+  let html=`<div class="ficha"><h3>FICHA DE TRAZABILIDAD - DE DÓNDE SALE CADA CIFRA</h3><div class="small"><b>Figura:</b> ${lista} en ${figura}<br><b>Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio)<br><b>Votación Válida Emitida = Total - Votos Nulos - Candidaturas No Registradas</b><br><b>Fuentes:</b> Matriz Original 2024, Actas de Cómputo, IEEBCS-CG080, Lineamientos de Paridad PLE 2026-2027</div><table><tr><th>Municipio</th><th>Desglose de la suma</th><th>Total figura</th><th>VEE</th><th>Cálculo % VEE</th></tr>`;
+  bloquesActual.forEach(x=>{
+    html+=`<tr><td><b>${x.m}</b></td><td>${detalleSuma(x.m)}</td><td><b>${Math.round(x.votos).toLocaleString()}</b></td><td>${vee[x.m].toLocaleString()}</td><td>${Math.round(x.votos).toLocaleString()} / ${vee[x.m].toLocaleString()} = <b>${x.pct.toFixed(2)}%</b></td></tr>`;
+  });
+  html+=`</table><div class="small" style="margin-top:8px"><b>Advertencia metodológica:</b> La votación de los partidos que integraron las coaliciones JUNTOS y SIGAMOS en 2024 se presenta con carácter estimativo, en tanto el IEEBCS emite el acta de cómputo por partido político individual. La votación de MC, FXM y ML corresponde a su votación propia oficial. Esta simulación es un instrumento de trabajo para la toma de decisiones y no sustituye la determinación oficial de bloques que emita el IEEBCS.</div></div>`;
+  document.getElementById("fichaTrazabilidad").innerHTML=html;
+}
+function cambiarGenero(muni, valor){
+  generosUsuario[muni]=valor;
+  renderTablaGenero();
+}
+function estadoFila(muni, tuGenero){
+  if(tuGenero=="Mujer") return {clase:"ok", texto:"Conforme - La asignación de un mayor número de espacios a mujeres es procedente"};
+  let sugerido=bloquesActual.find(x=>x.m==muni).sugerido;
+  if(tuGenero==sugerido) return {clase:"ok", texto:"Conforme"};
+  return {clase:"obs", texto:"Revisar - Asignación distinta a la propuesta"};
+}
+function renderValidacion(){
+  let mujeres=Object.values(generosUsuario).filter(g=>g=="Mujer").length;
+  let hombres=Object.values(generosUsuario).filter(g=>g=="Hombre").length;
+  let mujeresAlto=bloquesActual.filter(x=>x.bloque=="ALTO" && generosUsuario[x.m]=="Mujer").length;
+  let mujeresBajo=bloquesActual.filter(x=>x.bloque=="BAJO" && generosUsuario[x.m]=="Mujer").length;
+  let hombresAlto=bloquesActual.filter(x=>x.bloque=="ALTO" && generosUsuario[x.m]=="Hombre").length;
+  let mensajes=[];
+  let tipo="verde";
+  let titulo="";
+  if(mujeres==5){
+    mensajes.push(`Paridad: ${mujeres} Mujeres y ${hombres} Hombres - Excedente de paridad a favor de mujeres, procedente conforme al Art. 9 Lineamientos.`);
+  } else if(mujeres==4 && hombres==1){
+    mensajes.push(`Paridad: ${mujeres} Mujeres y ${hombres} Hombres - Excedente de paridad a favor de mujeres, procedente conforme al Art. 9 Lineamientos.`);
+  } else if(mujeres==3 && hombres==2){
+    mensajes.push(`Paridad horizontal: ${mujeres} Mujeres y ${hombres} Hombres - Cumple con el mínimo de 2 mujeres + 2 hombres y 5ta por alternancia - Art. 106, numeral 5 LIPEBCS.`);
+  } else if(mujeres==2 && hombres==3){
+    mensajes.push(`Paridad: ${mujeres} Mujeres y ${hombres} Hombres - Cumple en número, se recomienda verificar la justificación de la alternancia - Art. 106, numeral 5 LIPEBCS.`);
+    if(tipo=="verde") tipo="amarillo";
+  } else {
+    mensajes.push(`Observación: ${mujeres} Mujeres y ${hombres} Hombres - No se cumple con el mínimo de 2 mujeres y 2 hombres en 5 ayuntamientos - Art. 106, numeral 5 LIPEBCS.`);
+    tipo="rojo";
+  }
+  if(mujeres>0 && mujeresAlto==0){
+    mensajes.push(`Observación: La totalidad de las mujeres se encuentra asignada al bloque BAJO (${mujeresBajo} en BAJO, 0 en ALTO). Ello puede constituir asignación exclusiva a municipios de menor votación - Art. 3, numeral 5 LGPP - Art. 15 Lineamientos.`);
+    tipo="rojo";
+  } else if(mujeresAlto>=1){
+    mensajes.push(`Bloques de competitividad: ${mujeresAlto} mujer(es) en ALTO y ${mujeresBajo} en BAJO - No se asigna a un género exclusivamente los municipios de menor votación - Art. 3, numeral 5 LGPP.`);
+  }
+  if(hombres>=4){
+    mensajes.push(`Observación: ${hombres} Hombres asignados. Se recomienda revisar la distribución para cumplir con la paridad.`);
+    tipo="rojo";
+  }
+  if(tipo=="verde"){ titulo="RESULTADO: CONFORME - LA DISTRIBUCIÓN CUMPLE CON LA PARIDAD Y LOS BLOQUES DE COMPETITIVIDAD"; }
+  if(tipo=="amarillo"){ titulo="RESULTADO: CONFORME CON OBSERVACIÓN - SE RECOMIENDA VERIFICAR LA JUSTIFICACIÓN DE LA ALTERNANCIA"; }
+  if(tipo=="rojo"){ titulo="RESULTADO: NO CONFORME - SE REQUIERE AJUSTAR LA DISTRIBUCIÓN"; }
+  let html=`<div class="resultado-grande ${tipo}"><b>${titulo}</b><br><br>${mensajes.join("<br>")}<br><br><b>Resumen:</b> ${mujeres} Mujeres - ${hombres} Hombres | Mujeres en ALTO: ${mujeresAlto} | Mujeres en BAJO: ${mujeresBajo} | Hombres en ALTO: ${hombresAlto}</div>`;
+  document.getElementById("validacionFinal").innerHTML=html;
+  document.getElementById("cardValidacion").style.display="block";
+}
+function enRango(y,m,d, y1,m1,d1, y2,m2,d2){let f=new Date(y,m,d), a=new Date(y1,m1,d1), b=new Date(y2,m2,d2);return f>=a && f<=b;}
+function eventosDelDia(y,m,d){
+  let lista=[];
+  if(y==2026 && m==11 && d==1) lista.push({titulo:"INICIO DEL PROCESO ELECTORAL 2026-2027", accion:"Primera sesión del Consejo General en diciembre. Fundamento: Art. 84, numeral 3 LIPEBCS", tipo:"proceso"});
+  if(enRango(y,m,d, 2026,11,1, 2027,0,4)) lista.push({titulo:"CONVENIO DE COALICIÓN", accion:"Plazo para presentar solicitud. Termina 04 ENE 2027. Fundamento: Arts. 87, 88, 91, 92 LGPP", tipo:"convenio"});
+  if(enRango(y,m,d, 2026,11,11, 2027,0,14)) lista.push({titulo:"RESOLUCIÓN DE COALICIONES", accion:"El Consejo resuelve. Termina 14 ENE 2027. Fundamento: Art. 92, numeral 3 LGPP", tipo:"resolucion"});
+  if(enRango(y,m,d, 2026,11,1, 2027,2,16)) lista.push({titulo:"CONVENIO DE CANDIDATURA COMÚN", accion:"Plazo para presentar solicitud. Termina 16 MAR 2027. Fundamento: Art. 186, numeral 1 LIPEBCS", tipo:"convenio"});
+  if(enRango(y,m,d, 2027,0,4, 2027,1,12)) lista.push({titulo:"PRECAMPAÑA", accion:"Actos internos. Fundamento: Art. 86, fracción VII, inciso b) LIPEBCS", tipo:"precamp"});
+  if(enRango(y,m,d, 2027,2,22, 2027,2,31)) lista.push({titulo:"REGISTRO DE CANDIDATURAS", accion:"Entregar expedientes. Fundamento: Art. 114 LIPEBCS", tipo:"registro"});
+  if(y==2027 && m==3 && d==3) lista.push({titulo:"APROBACIÓN DE CANDIDATURAS", accion:"Fundamento: Art. 120, párrafo 2 LIPEBCS", tipo:"registro"});
+  if(enRango(y,m,d, 2027,3,4, 2027,5,2)) lista.push({titulo:"CAMPAÑA", accion:"Fundamento: Art. 133 LIPEBCS", tipo:"camp"});
+  if(enRango(y,m,d, 2027,5,2, 2027,5,6)) lista.push({titulo:"VEDA ELECTORAL", accion:"Prohibido campaña y encuestas. Fundamento: Art. 133, numerales 4 y 6 LIPEBCS", tipo:"veda"});
+  if(y==2027 && m==5 && d==6) lista.push({titulo:"JORNADA ELECTORAL", accion:"Votación. Fundamento: Art. 208 LEGIPE", tipo:"eleccion"});
+  return lista;
+}
+function tipoPrincipal(y,m,d){let ev=eventosDelDia(y,m,d);if(ev.length==0) return null;if(ev.some(e=>e.tipo=="eleccion")) return "eleccion";if(ev.some(e=>e.tipo=="veda")) return "veda";if(ev.some(e=>e.tipo=="camp")) return "camp";if(ev.some(e=>e.tipo=="registro")) return "registro";if(ev.some(e=>e.tipo=="resolucion")) return "resolucion";if(ev.some(e=>e.tipo=="precamp")) return "precamp";if(ev.some(e=>e.tipo=="convenio")) return "convenio";if(ev.some(e=>e.tipo=="proceso")) return "proceso";return null;}
+const mesesNombres=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+let mesesLista=[];for(let y=2026;y<=2027;y++){for(let m=0;m<12;m++){if(y==2026&&m<10)continue;mesesLista.push({y,m});}}
+let mesIndex=mesesLista.findIndex(x=>x.y==2026&&x.m==10);
+const eleccion=new Date(2027,5,6);const hoy=new Date();hoy.setHours(0,0,0,0);
+let diff=Math.ceil((eleccion-hoy)/86400000);
+document.getElementById("dias").textContent=diff>0?diff+" DÍAS":"YA FUE LA ELECCIÓN";
+let dot=document.getElementById("dot"),txt=document.getElementById("semaTexto");
+if(diff>180){dot.className="dot verde";txt.textContent="VERDE - EN TIEMPO";}else if(diff>90){dot.className="dot amarillo";txt.textContent="AMARILLO - ATENCIÓN";}else{dot.className="dot rojo";txt.textContent="ROJO - URGENTE";}
+function diasHasta(y,m,d){let f=new Date(y,m,d);f.setHours(0,0,0,0);return Math.ceil((f-hoy)/86400000);}
+let dInicio=diasHasta(2026,11,1);let dCoal=diasHasta(2027,0,4);let dComun=diasHasta(2027,2,16);let dReg=diasHasta(2027,2,22);let dCamp=diasHasta(2027,3,4);
+document.getElementById("avisos").innerHTML=`<div class="prox"><b>SEGUIMIENTO - IEEBCS-CG080:</b><br>Faltan <b>${dInicio}</b> días para el INICIO DEL PROCESO ELECTORAL (01 DIC 2026) - Art. 84, numeral 3 LIPEBCS<br>Faltan <b>${dCoal}</b> días para el cierre del CONVENIO DE COALICIÓN (04 ENE 2027)<br>Faltan <b>${dComun}</b> días para el cierre del CONVENIO DE CANDIDATURA COMÚN (16 MAR 2027) - Art. 186, numeral 1 LIPEBCS<br>Faltan <b>${dReg}</b> días para el REGISTRO (22 MAR 2027)<br>Faltan <b>${dCamp}</b> días para la CAMPAÑA (04 ABR 2027)</div>`;
+let sel=document.getElementById("mesSelect");mesesLista.forEach((o,i)=>{let opt=document.createElement("option");opt.value=i;opt.textContent=mesesNombres[o.m]+" "+o.y;sel.appendChild(opt);});
+function mostrarDia(y,m,d){let evs=eventosDelDia(y,m,d);let det=document.getElementById("detalleDia");if(evs.length==0){det.innerHTML=`<b>${d} ${mesesNombres[m]} ${y}</b><br>Sin actividad registrada. Fuente: IEEBCS-CG080`;}else{let html=`<b>${d} ${mesesNombres[m]} ${y} - ${evs.length} actividad(es):</b><br>`;evs.forEach(e=>{html+=`• <b>${e.titulo}</b><br>${e.accion}<br><br>`;});det.innerHTML=html;}}
+function renderCal(){sel.value=mesIndex;let o=mesesLista[mesIndex];document.getElementById("tituloMes").textContent=mesesNombres[o.m]+" "+o.y;let cal=document.getElementById("cal");cal.innerHTML="";["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"].forEach(d=>{let e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e);});let primer=new Date(o.y,o.m,1).getDay();let diasMes=new Date(o.y,o.m+1,0).getDate();for(let i=0;i<primer;i++){let e=document.createElement("div");e.className="day fuera";cal.appendChild(e);}for(let dia=1;dia<=diasMes;dia++){let tipo=tipoPrincipal(o.y,o.m,dia);let evs=eventosDelDia(o.y,o.m,dia);let e=document.createElement("div");let clase="day";if(tipo=="proceso")clase+=" ev-proceso";if(tipo=="precamp")clase+=" ev-precamp";if(tipo=="convenio")clase+=" ev-convenio";if(tipo=="resolucion")clase+=" ev-resolucion";if(tipo=="registro")clase+=" ev-registro";if(tipo=="camp")clase+=" ev-camp";if(tipo=="veda")clase+=" ev-veda";if(tipo=="eleccion")clase+=" eleccion";if(hoy.getFullYear()==o.y&&hoy.getMonth()==o.m&&hoy.getDate()==dia)clase+=" hoy";e.className=clase;let etiqueta="";if(evs.length>0)etiqueta=evs[0].titulo;e.innerHTML=dia+(etiqueta?`<small>${etiqueta}</small>`:"");e.onclick=()=>mostrarDia(o.y,o.m,dia);cal.appendChild(e);}}
+function cambiarMes(d){let n=mesIndex+d;if(n<0)n=0;if(n>=mesesLista.length)n=mesesLista.length-1;mesIndex=n;renderCal();}
+function irAMes(v){mesIndex=parseInt(v);renderCal();}
+renderCal();
+cambiarFigura("COALICIÓN");
+</script>
+</body>
+</html>
