@@ -12,6 +12,7 @@ header{background:#fff;padding:18px 16px 16px;text-align:center;border-bottom:4p
 .header-sub{font-size:17px;font-weight:900;letter-spacing:1px;margin-top:6px}
 .btn-revista{display:inline-block;margin-top:12px;background:#ff3b30;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
 .btn-glosario{display:inline-block;margin-top:8px;background:#4a1d6b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.btn-mapas{display:inline-block;margin-top:8px;background:#0b6e4f;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 h2{margin:0 0 10px;font-size:18px;color:#4a1d6b}
@@ -38,13 +39,6 @@ h2{margin:0 0 10px;font-size:18px;color:#4a1d6b}
 .day.hoy{outline:2px solid #4a1d6b;font-weight:900}
 .day.eleccion{background:#ff3b30;color:#fff;font-weight:900}
 .day.fuera{opacity:.3}
-.day.ev-proceso{background:#4a1d6b;color:#fff;font-weight:800}
-.day.ev-precamp{background:#2563eb;color:#fff}
-.day.ev-convenio{background:#f97316;color:#fff;font-weight:900}
-.day.ev-registro{background:#eab308;color:#111;font-weight:800}
-.day.ev-camp{background:#16a34a;color:#fff}
-.day.ev-veda{background:#111;color:#fff}
-.day.ev-resolucion{background:#7c3aed;color:#fff;font-weight:800}
 .day small{display:block;font-size:9px;line-height:1.1;margin-top:2px}
 .count{font-size:28px;font-weight:900;color:#4a1d6b}
 select,button.sim{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:15px;margin-top:8px}
@@ -131,7 +125,9 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <img src="logo-prs.jpg" alt="Logo Partido de Renovación Sudcaliforniana" class="logo">
 <div class="header-sub">PROGRAMA ELECTORAL PRS 2027 - ALCALDÍAS Y DIPUTACIONES - BAJA CALIFORNIA SUR</div>
 <a class="btn-revista" href="https://prsbcs.org.mx/revista-digital/" target="_blank">📖 REVISTA DIGITAL</a><br>
-<a class="btn-glosario" href="#glosario">📖 VER GLOSARIO</a>
+<a class="btn-glosario" href="#glosario">📖 VER GLOSARIO</a><br>
+<a class="btn-mapas" href="https://drive.usercontent.google.com/download?id=1jGYtrDeHxBY6ejpsRDtVX2_bM0YsFqQw&export=download&authuser=0" target="_blank">🗺️ MAPAS - DISTRITACIÓN BCS - IEEBCS</a>
+<div style="font-size:11px;color:#666;margin-top:6px">Fuente oficial: Instituto Estatal Electoral de Baja California Sur</div>
 </header>
 <div class="wrap">
 <div id="saludoUsuario"></div>
@@ -595,7 +591,25 @@ function eventosDelDia(y,m,d){
   if(y==2027 && m==5 && d==6) lista.push({titulo:"JORNADA ELECTORAL", accion:"Votación. Fundamento: Art. 208 LGIPE", tipo:"eleccion"});
   return lista;
 }
-function tipoPrincipal(y,m,d){let ev=eventosDelDia(y,m,d);if(ev.length==0) return null;if(ev.some(e=>e.tipo=="eleccion")) return "eleccion";if(ev.some(e=>e.tipo=="veda")) return "veda";if(ev.some(e=>e.tipo=="camp")) return "camp";if(ev.some(e=>e.tipo=="registro")) return "registro";if(ev.some(e=>e.tipo=="resolucion")) return "resolucion";if(ev.some(e=>e.tipo=="precamp")) return "precamp";if(ev.some(e=>e.tipo=="convenio")) return "convenio";if(ev.some(e=>e.tipo=="proceso")) return "proceso";return null;}
+function colorDeTipo(t){
+  if(t=="proceso") return "#4a1d6b";
+  if(t=="precamp") return "#2563eb";
+  if(t=="convenio") return "#f97316";
+  if(t=="resolucion") return "#7c3aed";
+  if(t=="registro") return "#eab308";
+  if(t=="camp") return "#16a34a";
+  if(t=="veda") return "#111111";
+  if(t=="eleccion") return "#ff3b30";
+  return "#f8f8f8";
+}
+function estiloDia(y,m,d){
+  let evs=eventosDelDia(y,m,d);
+  if(evs.length==0) return "";
+  if(evs.length==1) return `background:${colorDeTipo(evs[0].tipo)};color:#fff;font-weight:800`;
+  let c1=colorDeTipo(evs[0].tipo);
+  let c2=colorDeTipo(evs[1].tipo);
+  return `background:linear-gradient(135deg, ${c1} 50%, ${c2} 50%);color:#fff;font-weight:800`;
+}
 const mesesNombres=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
 let mesesLista=[];for(let y=2026;y<=2027;y++){for(let m=0;m<12;m++){if(y==2026&&m<10)continue;mesesLista.push({y,m});}}
 let mesIndex=mesesLista.findIndex(x=>x.y==2026&&x.m==10);
@@ -609,7 +623,7 @@ let dInicio=diasHasta(2026,11,1);let dCoal=diasHasta(2027,0,4);let dComun=diasHa
 document.getElementById("avisos").innerHTML=`<div class="prox"><b>SEGUIMIENTO - IEEBCS-CG080:</b><br>Faltan <b>${dInicio}</b> días para el INICIO DEL PROCESO ELECTORAL (01 DIC 2026) - Art. 84, numeral 3 LIPEBCS<br>Faltan <b>${dCoal}</b> días para el cierre del CONVENIO DE COALICIÓN (04 ENE 2027)<br>Faltan <b>${dComun}</b> días para el cierre del CONVENIO DE CANDIDATURA COMÚN (16 MAR 2027) - Art. 186, numeral 1 LIPEBCS<br>Faltan <b>${dReg}</b> días para el REGISTRO (22 MAR 2027)<br>Faltan <b>${dCamp}</b> días para la CAMPAÑA (04 ABR 2027)</div>`;
 let sel=document.getElementById("mesSelect");mesesLista.forEach((o,i)=>{let opt=document.createElement("option");opt.value=i;opt.textContent=mesesNombres[o.m]+" "+o.y;sel.appendChild(opt);});
 function mostrarDia(y,m,d){let evs=eventosDelDia(y,m,d);let det=document.getElementById("detalleDia");if(evs.length==0){det.innerHTML=`<b>${d} ${mesesNombres[m]} ${y}</b><br>Sin actividad registrada. Fuente: IEEBCS-CG080`;}else{let html=`<b>${d} ${mesesNombres[m]} ${y} - ${evs.length} actividad(es):</b><br>`;evs.forEach(e=>{html+=`• <b>${e.titulo}</b><br>${e.accion}<br><br>`;});det.innerHTML=html;}}
-function renderCal(){sel.value=mesIndex;let o=mesesLista[mesIndex];document.getElementById("tituloMes").textContent=mesesNombres[o.m]+" "+o.y;let cal=document.getElementById("cal");cal.innerHTML="";["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"].forEach(d=>{let e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e);});let primer=new Date(o.y,o.m,1).getDay();let diasMes=new Date(o.y,o.m+1,0).getDate();for(let i=0;i<primer;i++){let e=document.createElement("div");e.className="day fuera";cal.appendChild(e);}for(let dia=1;dia<=diasMes;dia++){let tipo=tipoPrincipal(o.y,o.m,dia);let evs=eventosDelDia(o.y,o.m,dia);let e=document.createElement("div");let clase="day";if(tipo=="proceso")clase+=" ev-proceso";if(tipo=="precamp")clase+=" ev-precamp";if(tipo=="convenio")clase+=" ev-convenio";if(tipo=="resolucion")clase+=" ev-resolucion";if(tipo=="registro")clase+=" ev-registro";if(tipo=="camp")clase+=" ev-camp";if(tipo=="veda")clase+=" ev-veda";if(tipo=="eleccion")clase+=" eleccion";if(hoy.getFullYear()==o.y&&hoy.getMonth()==o.m&&hoy.getDate()==dia)clase+=" hoy";e.className=clase;let etiqueta="";if(evs.length>0)etiqueta=evs[0].titulo;e.innerHTML=dia+(etiqueta?`<small>${etiqueta}</small>`:"");e.onclick=()=>mostrarDia(o.y,o.m,dia);cal.appendChild(e);}}
+function renderCal(){sel.value=mesIndex;let o=mesesLista[mesIndex];document.getElementById("tituloMes").textContent=mesesNombres[o.m]+" "+o.y;let cal=document.getElementById("cal");cal.innerHTML="";["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"].forEach(d=>{let e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e);});let primer=new Date(o.y,o.m,1).getDay();let diasMes=new Date(o.y,o.m+1,0).getDate();for(let i=0;i<primer;i++){let e=document.createElement("div");e.className="day fuera";cal.appendChild(e);}for(let dia=1;dia<=diasMes;dia++){let evs=eventosDelDia(o.y,o.m,dia);let e=document.createElement("div");let clase="day";if(evs.length==1 && evs[0].tipo=="eleccion")clase+=" eleccion";if(hoy.getFullYear()==o.y&&hoy.getMonth()==o.m&&hoy.getDate()==dia)clase+=" hoy";e.style.cssText=estiloDia(o.y,o.m,dia);e.className=clase;let etiqueta="";if(evs.length>0)etiqueta=evs[0].titulo;e.innerHTML=dia+(etiqueta?`<small>${etiqueta}</small>`:"");e.onclick=()=>mostrarDia(o.y,o.m,dia);cal.appendChild(e);}}
 function cambiarMes(d){let n=mesIndex+d;if(n<0)n=0;if(n>=mesesLista.length)n=mesesLista.length-1;mesIndex=n;renderCal();}
 function irAMes(v){mesIndex=parseInt(v);renderCal();}
 renderCal();
