@@ -11,6 +11,7 @@ header{background:#fff;padding:18px 16px 16px;text-align:center;border-bottom:4p
 .logo{max-width:190px;width:100%;height:auto;display:block;margin:0 auto 6px}
 .header-sub{font-size:17px;font-weight:900;letter-spacing:1px;margin-top:6px}
 .btn-revista{display:inline-block;margin-top:12px;background:#ff3b30;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.btn-glosario{display:inline-block;margin-top:8px;background:#4a1d6b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 h2{margin:0 0 10px;font-size:18px;color:#4a1d6b}
@@ -70,6 +71,7 @@ th{background:#f5f0fa;color:#4a1d6b}
 .footer-autor{background:#fff;border-top:3px solid #4a1d6b;padding:16px 12px;text-align:center;margin-top:6px}
 .footer-autor b{font-size:13px;letter-spacing:1px;color:#4a1d6b;display:block;line-height:1.5}
 .footer-autor span{font-size:11px;color:#888}
+.footer-autor a{color:#4a1d6b;font-weight:800}
 .partidos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .partido-check{display:flex;gap:8px;align-items:center;background:#f8f8f8;border-radius:10px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
 .partido-check input{width:18px;height:18px}
@@ -87,7 +89,6 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 .paso-label{font-weight:900;color:#4a1d6b;margin-top:16px;display:block}
 .ficha{background:#fff;border:2px solid #4a1d6b;border-radius:12px;padding:14px;margin-top:12px}
 .ficha h3{margin:0 0 8px;color:#4a1d6b}
-/* REGISTRO DE ACCESO */
 #gate{position:fixed;inset:0;background:#4a1d6b;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
 .gate-box{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:420px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .gate-box img{max-width:150px;margin:0 auto 8px;display:block}
@@ -103,8 +104,6 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 </style>
 </head>
 <body>
-
-<!-- PANTALLA DE REGISTRO -->
 <div id="gate">
 <div class="gate-box">
 <img src="logo-prs.jpg" alt="Logo PRS">
@@ -127,15 +126,47 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div class="aviso"><b>Aviso de privacidad:</b> Los datos proporcionados serán tratados por el Partido de Renovación Sudcaliforniana exclusivamente para el control de acceso a este programa. No se comparten con terceros. Usted puede solicitar la rectificación o cancelación de sus datos a través de los canales oficiales del partido.</div>
 </div>
 </div>
-
 <div id="appContenido">
 <header>
 <img src="logo-prs.jpg" alt="Logo Partido de Renovación Sudcaliforniana" class="logo">
 <div class="header-sub">SIMULADOR 2027 - ALCALDÍAS Y DIPUTACIONES - BAJA CALIFORNIA SUR</div>
-<a class="btn-revista" href="https://prsbcs.org.mx/revista-digital/" target="_blank">📖 REVISTA DIGITAL</a>
+<a class="btn-revista" href="https://prsbcs.org.mx/revista-digital/" target="_blank">📖 REVISTA DIGITAL</a><br>
+<a class="btn-glosario" href="#glosario">📖 VER GLOSARIO - IEEBCS-CG080</a>
 </header>
 <div class="wrap">
 <div id="saludoUsuario"></div>
+
+<div class="card" id="glosario">
+<button class="btn" onclick="document.getElementById('glosarioPanel').classList.toggle('open')">📖 GLOSARIO - ACUERDO IEEBCS-CG080-OCTUBRE-2026 ▼</button>
+<div class="panel" id="glosarioPanel">
+<div class="small">Fuente: Glosario del Acuerdo IEEBCS-CG080-OCTUBRE-2026, Plan y Calendario Integral PLE 2026-2027, aprobado 30 de octubre de 2026. Las siglas de partidos se presentan en el mismo tenor, conforme a la observación del IEEBCS.</div>
+<table>
+<tr><th>Sigla</th><th>Significado</th></tr>
+<tr><td><b>IEEBCS / Instituto</b></td><td>Instituto Estatal Electoral de Baja California Sur</td></tr>
+<tr><td><b>CG</b></td><td>Consejo General del Instituto Estatal Electoral de Baja California Sur</td></tr>
+<tr><td><b>LIPEBCS</b></td><td>Ley de Instituciones y Procedimientos Electorales del Estado de Baja California Sur</td></tr>
+<tr><td><b>LGIPE</b></td><td>Ley General de Instituciones y Procedimientos Electorales</td></tr>
+<tr><td><b>LGPP</b></td><td>Ley General de Partidos Políticos</td></tr>
+<tr><td><b>CPEUM</b></td><td>Constitución Política de los Estados Unidos Mexicanos</td></tr>
+<tr><td><b>Constitución Local</b></td><td>Constitución Política del Estado Libre y Soberano de Baja California Sur</td></tr>
+<tr><td><b>RE / Reglamento de Elecciones</b></td><td>Reglamento de Elecciones del Instituto Nacional Electoral</td></tr>
+<tr><td><b>RIIEEBCS / Reglamento Interior</b></td><td>Reglamento Interior del Instituto Estatal Electoral de Baja California Sur</td></tr>
+<tr><td><b>Reglamento de Registro de Candidaturas</b></td><td>Reglamento de Registro de Candidaturas vigente al 12/10/2026, citado en el Acuerdo 80</td></tr>
+<tr><td><b>Lineamientos</b></td><td>Lineamientos de Paridad e Inclusión PLE 2026-2027</td></tr>
+<tr><td><b>COE</b></td><td>Comisión de Organización Electoral</td></tr>
+<tr><td><b>CECCOE</b></td><td>Comisión de Educación Cívica, Capacitación y Organización Electoral</td></tr>
+<tr><td><b>DEPPP</b></td><td>Dirección Ejecutiva de Prerrogativas y Partidos Políticos</td></tr>
+<tr><td><b>MR</b></td><td>Principio de asignación por Mayoría Relativa</td></tr>
+<tr><td><b>RP</b></td><td>Principio de asignación por Representación Proporcional</td></tr>
+<tr><td><b>PREP</b></td><td>Programa de Resultados Electorales Preliminares</td></tr>
+<tr><td><b>OPLE</b></td><td>Organismo Público Local Electoral</td></tr>
+<tr><td><b>CONÓCELES</b></td><td>Sistema de información de candidaturas para el PLE 2026-2027</td></tr>
+</table>
+<div class="fund"><b>Partidos políticos - Siglado en el mismo tenor:</b><br>
+<b>PAN</b> Partido Acción Nacional | <b>PRI</b> Partido Revolucionario Institucional | <b>PRDBCS</b> Partido de la Revolución Democrática Baja California Sur | <b>PT</b> Partido del Trabajo | <b>PVEM</b> Partido Verde Ecologista de México | <b>MC</b> Movimiento Ciudadano | <b>MORENA</b> Movimiento de Regeneración Nacional | <b>PRS</b> Partido de Renovación Sudcaliforniana | <b>PHBCS</b> Partido Humanista de Baja California Sur | <b>MLBCS</b> Movimiento Laborista Baja California Sur | <b>FXMBCS</b> Fuerza por México Baja California Sur | <b>NABCS</b> Nueva Alianza Baja California Sur | <b>SOMOS</b> Partido Somos - Nuevo registro | <b>PAZ</b> Partido Paz - Nuevo registro
+</div>
+</div>
+</div>
 
 <div class="card">
 <h2>📅 CALENDARIO OFICIAL - IEEBCS-CG080-OCTUBRE-2026</h2>
@@ -146,7 +177,7 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div class="cal-grid" id="cal"></div>
 <div class="leyenda"><span class="l-proceso">PROCESO</span><span class="l-precamp">PRECAMPAÑA</span><span class="l-convenio">CONVENIO</span><span class="l-resolucion">RESOLUCIÓN</span><span class="l-registro">REGISTRO</span><span class="l-camp">CAMPAÑA</span><span class="l-veda">VEDA</span><span class="l-eleccion">ELECCIÓN</span></div>
 <div class="evento-detalle" id="detalleDia">Seleccione un día del calendario para consultar las actividades y su fundamento.</div>
-<div style="margin-top:12px"><b>ACTIVIDADES RELEVANTES - IEEBCS-CG080:</b><table><tr><th>Fecha</th><th>Actividad</th><th>Fundamento</th></tr><tr><td><b>01 DIC 2026</b></td><td>Inicio del Proceso Electoral</td><td>Art. 84, numeral 3 LIPEBCS</td></tr><tr><td><b>01 DIC 2026 - 04 ENE 2027</b></td><td>Convenio de Coalición</td><td>Arts. 87, 88, 91, 92 LGPP; Art. 86, numeral 1, fracción VII, inciso a), Art. 189, numeral 2 LIPEBCS</td></tr><tr><td><b>11 DIC 2026 - 14 ENE 2027</b></td><td>Resolución de Coaliciones</td><td>Art. 92, numeral 3 LGPP</td></tr><tr><td><b>01 DIC 2026 - 16 MAR 2027</b></td><td>Convenio de Candidatura Común</td><td>Art. 186, numeral 1 LIPEBCS</td></tr><tr><td><b>04 ENE - 12 FEB 2027</b></td><td>Precampaña</td><td>Art. 86, fracción VII, inciso b) LIPEBCS</td></tr><tr><td><b>22 - 31 MAR 2027</b></td><td>Registro de Candidaturas</td><td>Art. 114 LIPEBCS</td></tr><tr><td><b>03 ABR 2027</b></td><td>Aprobación de Candidaturas</td><td>Art. 120, párrafo 2 LIPEBCS</td></tr><tr><td><b>04 ABR - 02 JUN 2027</b></td><td>Campaña</td><td>Art. 133 LIPEBCS</td></tr><tr><td><b>02 - 06 JUN 2027</b></td><td>Veda Electoral</td><td>Art. 133, numerales 4 y 6 LIPEBCS</td></tr><tr><td><b>06 JUN 2027</b></td><td>Jornada Electoral</td><td>Art. 208 LEGIPE</td></tr></table></div>
+<div style="margin-top:12px"><b>ACTIVIDADES RELEVANTES - IEEBCS-CG080:</b><table><tr><th>Fecha</th><th>Actividad</th><th>Fundamento</th></tr><tr><td><b>01 DIC 2026</b></td><td>Inicio del Proceso Electoral</td><td>Art. 84, numeral 3 LIPEBCS</td></tr><tr><td><b>01 DIC 2026 - 04 ENE 2027</b></td><td>Convenio de Coalición</td><td>Arts. 87, 88, 91, 92 LGPP; Art. 86, numeral 1, fracción VII, inciso a), Art. 189, numeral 2 LIPEBCS</td></tr><tr><td><b>11 DIC 2026 - 14 ENE 2027</b></td><td>Resolución de Coaliciones</td><td>Art. 92, numeral 3 LGPP</td></tr><tr><td><b>01 DIC 2026 - 16 MAR 2027</b></td><td>Convenio de Candidatura Común</td><td>Art. 186, numeral 1 LIPEBCS</td></tr><tr><td><b>04 ENE - 12 FEB 2027</b></td><td>Precampaña</td><td>Art. 86, fracción VII, inciso b) LIPEBCS</td></tr><tr><td><b>22 - 31 MAR 2027</b></td><td>Registro de Candidaturas</td><td>Art. 114 LIPEBCS</td></tr><tr><td><b>03 ABR 2027</b></td><td>Aprobación de Candidaturas</td><td>Art. 120, párrafo 2 LIPEBCS</td></tr><tr><td><b>04 ABR - 02 JUN 2027</b></td><td>Campaña</td><td>Art. 133 LIPEBCS</td></tr><tr><td><b>02 - 06 JUN 2027</b></td><td>Veda Electoral</td><td>Art. 133, numerales 4 y 6 LIPEBCS</td></tr><tr><td><b>06 JUN 2027</b></td><td>Jornada Electoral</td><td>Art. 208 LGIPE</td></tr></table></div>
 </div>
 
 <div class="card">
@@ -156,14 +187,12 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <option value="CANDIDATURA COMÚN">2 = CANDIDATURA COMÚN - Todos en un solo recuadro - EN PUERTA</option>
 </select>
 <div class="info-azul" id="explicaFigura"><b>CANDIDATURA COMÚN - EN PUERTA - LIPEBCS Art. 3:</b> SIN mediar coalición. NO hay compromisos posteriores. UN SOLO RECUADRO. Cada partido conserva SU plataforma. <b>Nota:</b> Por confirmar: Iniciativa para eliminarla, aún no aprobada.</div>
-
 <span class="paso-label">1. ¿Alcaldía o Diputación?</span>
 <select id="cargo" onchange="cambiarCargo()">
 <option value="ALCALDIA">ALCALDÍA - Por MUNICIPIO - 5 municipios</option>
 <option value="DIPUTACION">DIPUTACIÓN - Por DISTRITO - 16 distritos</option>
 </select>
 <div class="info-amarilla" id="explicaCargo"><b>ALCALDÍA - Por MUNICIPIO - 5 municipios. Mínimo 2 mujeres + 2 hombres. 5ta por ALTERNANCIA.</b><br>Fundamento: Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos de Paridad PLE 2026-2027.</div>
-
 <div id="selectorMunicipio" style="display:block">
 <span class="paso-label">2. Elija municipio - Para ALCALDÍA:</span>
 <select id="muni">
@@ -174,7 +203,6 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <option value="Loreto">Loreto - Votación Válida Emitida 9,177</option>
 </select>
 </div>
-
 <div id="selectorDistrito" style="display:none">
 <span class="paso-label">2. Elija distrito - Para DIPUTACIÓN:</span>
 <select id="distrito" onchange="cambiarDistrito()">
@@ -195,15 +223,13 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <option value="15">Distrito 15</option>
 <option value="16">Distrito 16 - Acción Afirmativa Afromexicana</option>
 </select>
-<div class="info-azul" id="explicaDistrito"><b>Distrito 01 - Dinámico.</b> Los distritos dinámicos 01, 06, 08 y 11 son los espacios previstos para las 2 fórmulas de Acción Afirmativa Indígena. Los distritos 09 y 16 son los espacios previstos para 1 fórmula de Acción Afirmativa Afromexicana. <b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento.</b></div>
+<div class="info-azul" id="explicaDistrito"><b>Distrito 01 - Dinámico.</b> Los distritos dinámicos 01, 06, 08 y 11 son los espacios previstos para las 2 fórmulas de Acción Afirmativa Indígena. Los distritos 09 y 16 son los espacios previstos para 1 fórmula de Acción Afirmativa Afromexicana. <b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento de Registro de Candidaturas.</b></div>
 </div>
-
 <span class="paso-label">3. Seleccione los partidos que integrarán la Coalición o Candidatura Común:</span>
 <div class="small">Seleccione los partidos para conformar la figura electoral. Los partidos de nuevo registro participan de manera individual en su primera elección.</div>
 <div class="partidos-grid" id="partidosGrid"></div>
 <div style="margin-top:10px"><b>Figura integrada por:</b> <span id="alianzaArmada">Sin selección - Seleccione al menos 2 partidos</span></div>
 <div id="alertaNuevos"></div>
-
 <button class="sim" onclick="simular()">SIMULAR BLOQUES DE COMPETITIVIDAD</button>
 <div id="resultado" style="margin-top:12px"></div>
 <div id="tablaGenero" style="margin-top:14px"></div>
@@ -222,8 +248,8 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div class="fund"><b>Excedente de paridad:</b> Se puede exceder la paridad para asignar un mayor número de espacios a mujeres - Art. 9 Lineamientos.</div>
 <div class="fund"><b>Alternancia Ayuntamientos:</b> 2 mujeres + 2 hombres + 1 impar por alternancia - Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos.</div>
 <div class="fund"><b>Alternancia Diputaciones:</b> Distritos impares encabezados por mujeres - Art. 18 Lineamientos.</div>
-<div class="fund"><b>Bloques de Competitividad Ayuntamientos:</b> 2 bloques - Alto / Bajo - Art. 108 LIPEBCS, Art. 31 Reglamento, Art. 17 Lineamientos.</div>
-<div class="fund"><b>Bloques de Competitividad Diputaciones:</b> 3 bloques - Alto / Medio / Bajo - Art. 103 LIPEBCS, Art. 29 Reglamento, Art. 16 Lineamientos.</div>
+<div class="fund"><b>Bloques de Competitividad Ayuntamientos:</b> 2 bloques - Alto / Bajo - Art. 108 LIPEBCS, Art. 31 Reglamento de Registro de Candidaturas, Art. 17 Lineamientos.</div>
+<div class="fund"><b>Bloques de Competitividad Diputaciones:</b> 3 bloques - Alto / Medio / Bajo - Art. 103 LIPEBCS, Art. 29 Reglamento de Registro de Candidaturas, Art. 16 Lineamientos.</div>
 <div class="fund"><b>Partidos de nuevo registro:</b> Los partidos de nueva creación no podrán convenir coaliciones ni candidaturas comunes en la primera elección en la que participen - Art. 87, numeral 2 LGPP y Art. 85 LIPEBCS. Aplica para SOMOS y PAZ en el Proceso Electoral Local 2026-2027.</div>
 </div>
 
@@ -240,14 +266,14 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div class="rep-card"><b class="partido">PRI</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Arely Amador Aldaco</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Roxana Jazmín Higuera Espinosa</span></div></div>
 <div class="rep-card"><b class="partido">PT</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Francisco Martín Márquez Hernández</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Kevin Contreras Moreno</span></div></div>
 <div class="rep-card"><b class="partido">PVEM</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Juan Francisco Chiapa Díaz</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jesús Alberto Alvarado Aragón</span></div></div>
-<div class="rep-card"><b class="partido">MOVIMIENTO CIUDADANO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Héctor Daniel Guido Aguilar</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Rosa Aurora Cannet Espinoza</span></div></div>
-<div class="rep-card" style="border:2px solid #4a1d6b"><b class="partido">PARTIDO DE RENOVACIÓN SUDCALIFORNIANA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Román Cobian Villalobos</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Brithany Xiomara Regalado Pacheco</span></div></div>
+<div class="rep-card"><b class="partido">MC - MOVIMIENTO CIUDADANO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Héctor Daniel Guido Aguilar</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Rosa Aurora Cannet Espinoza</span></div></div>
+<div class="rep-card" style="border:2px solid #4a1d6b"><b class="partido">PRS - PARTIDO DE RENOVACIÓN SUDCALIFORNIANA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Román Cobian Villalobos</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Brithany Xiomara Regalado Pacheco</span></div></div>
 <div class="rep-card"><b class="partido">MORENA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Rubén Atillio Perea de la Peña</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Manuel Antonio Álvarez Urías</span></div></div>
-<div class="rep-card"><b class="partido">HUMANISTA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Tomás Frank Flores Gameros</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jesús Montoya Turrillas</span></div></div>
-<div class="rep-card"><b class="partido">NUEVA ALIANZA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Javier Lizárraga Niebla</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Pedro Daniel Rendón Dueñas</span></div></div>
-<div class="rep-card"><b class="partido">FUERZA POR MÉXICO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Enrique Figueroa Velázquez</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jovanni Jesús Barrón Collazo</span></div></div>
-<div class="rep-card"><b class="partido">MOVIMIENTO LABORISTA</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Jennifer de la Toba Fregoso</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Fernando de la Toba Fregoso</span></div></div>
-<div class="rep-card"><b class="partido">PRD</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Santos Joel Landa</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Víctor Manuel Lizárraga</span></div></div>
+<div class="rep-card"><b class="partido">PHBCS - PARTIDO HUMANISTA DE BAJA CALIFORNIA SUR</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Tomás Frank Flores Gameros</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jesús Montoya Turrillas</span></div></div>
+<div class="rep-card"><b class="partido">NABCS - NUEVA ALIANZA BAJA CALIFORNIA SUR</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Javier Lizárraga Niebla</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Pedro Daniel Rendón Dueñas</span></div></div>
+<div class="rep-card"><b class="partido">FXMBCS - FUERZA POR MÉXICO BAJA CALIFORNIA SUR</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Enrique Figueroa Velázquez</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Jovanni Jesús Barrón Collazo</span></div></div>
+<div class="rep-card"><b class="partido">MLBCS - MOVIMIENTO LABORISTA BAJA CALIFORNIA SUR</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Jennifer de la Toba Fregoso</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Fernando de la Toba Fregoso</span></div></div>
+<div class="rep-card"><b class="partido">PRDBCS - PARTIDO DE LA REVOLUCIÓN DEMOCRÁTICA BAJA CALIFORNIA SUR</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Santos Joel Landa</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Víctor Manuel Lizárraga</span></div></div>
 <div class="rep-card" style="border:2px dashed #eab308"><b class="partido">SOMOS - PARTIDO DE NUEVO REGISTRO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Guillermo Manuel Porras González</span></div></div>
 <div class="rep-card" style="border:2px dashed #eab308"><b class="partido">PAZ - PARTIDO DE NUEVO REGISTRO</b><div class="rep-line"><span class="lbl">PROPIETARIO</span><span class="nom">Luis Enrique Razo Marquez</span></div><div class="rep-line"><span class="lbl">SUPLENTE</span><span class="nom">Chelsea Camila Montaño Núñez</span></div></div>
 </div>
@@ -257,19 +283,20 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <button class="btn gray" onclick="document.getElementById('origen').classList.toggle('open')">FUENTE DE LA INFORMACIÓN ▼</button>
 <div class="panel" id="origen">
 <div class="official"><b>Matriz Original 2024 - Votación Válida Emitida = Total - Votos Nulos - Candidaturas No Registradas:</b><br><br>
-<b>Mulegé:</b> JUNTOS 12,077 - SIGAMOS 11,008 - MC 517 - FXM 1,002 - ML 0 - NO REG 35 - NULOS 944 - TOTAL 25,583 - <b>VEE 24,604</b><br>
-<b>Loreto:</b> JUNTOS 4,153 - SIGAMOS 4,823 - MC 138 - FXM 62 - ML 0 - NO REG 1 - NULOS 236 - TOTAL 9,414 - <b>VEE 9,177</b><br>
-<b>Comondú:</b> JUNTOS 3,609 - SIGAMOS 16,818 - MC 5,957 - FXM 559 - ML 1,112 - NO REG 10 - NULOS 1,151 - TOTAL 29,243 - <b>VEE 28,082</b><br>
-<b>La Paz:</b> JUNTOS 51,096 - SIGAMOS 61,284 - MC 7,588 - FXM 2,597 - ML 2,201 - NO REG 96 - NULOS 3,856 - TOTAL 128,718 - <b>VEE 124,766</b><br>
-<b>Los Cabos:</b> JUNTOS 47,622 - SIGAMOS 60,242 - MC 7,164 - FXM 8,726 - ML 5,569 - NO REG 146 - NULOS 4,503 - TOTAL 133,972 - <b>VEE 129,323</b>
+<b>Mulegé:</b> JUNTOS 12,077 - SIGAMOS 11,008 - MC 517 - FXMBCS 1,002 - MLBCS 0 - NO REG 35 - NULOS 944 - TOTAL 25,583 - <b>VEE 24,604</b><br>
+<b>Loreto:</b> JUNTOS 4,153 - SIGAMOS 4,823 - MC 138 - FXMBCS 62 - MLBCS 0 - NO REG 1 - NULOS 236 - TOTAL 9,414 - <b>VEE 9,177</b><br>
+<b>Comondú:</b> JUNTOS 3,609 - SIGAMOS 16,818 - MC 5,957 - FXMBCS 559 - MLBCS 1,112 - NO REG 10 - NULOS 1,151 - TOTAL 29,243 - <b>VEE 28,082</b><br>
+<b>La Paz:</b> JUNTOS 51,096 - SIGAMOS 61,284 - MC 7,588 - FXMBCS 2,597 - MLBCS 2,201 - NO REG 96 - NULOS 3,856 - TOTAL 128,718 - <b>VEE 124,766</b><br>
+<b>Los Cabos:</b> JUNTOS 47,622 - SIGAMOS 60,242 - MC 7,164 - FXMBCS 8,726 - MLBCS 5,569 - NO REG 146 - NULOS 4,503 - TOTAL 133,972 - <b>VEE 129,323</b>
 </div>
-<div class="warn"><b>Nota metodológica - Lectura obligatoria para la presentación:</b><br><b>1. Dato oficial:</b> Votación por coalición 2024 (JUNTOS y SIGAMOS) y votación propia de MC, FXM y ML. Fuente: Actas de cómputo y Matriz Original del ejercicio de bloques de competitividad.<br><b>2. Dato estimativo de trabajo:</b> Distribución por partido al interior de cada coalición, en tanto el IEEBCS emite el acta de cómputo por partido político individual. JUNTOS: PAN 25%, PRI 25%, PRD 30%, PRS 10%, HUMANISTA 10%. SIGAMOS: MORENA 58%, PT 18%, PVEM 13%, NABCS 11%.<br><b>3. Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio).<br><b>4. Ordenamiento:</b> Los 5 municipios se ordenan de mayor a menor % VEE propio de la figura. Los 3 primeros integran el Bloque ALTO, los 2 últimos el Bloque BAJO. Fundamento: Art. 108 LIPEBCS, Art. 31 Reglamento, Art. 17 Lineamientos.<br><b>5. Naturaleza del instrumento:</b> Ejercicio de simulación para la toma de decisiones. No sustituye la determinación oficial de bloques que emita el IEEBCS.</div>
+<div class="warn"><b>Nota metodológica - Lectura obligatoria para la presentación:</b><br><b>1. Dato oficial:</b> Votación por coalición 2024 (JUNTOS y SIGAMOS) y votación propia de MC, FXMBCS y MLBCS. Fuente: Actas de cómputo y Matriz Original del ejercicio de bloques de competitividad.<br><b>2. Dato estimativo de trabajo:</b> Distribución por partido al interior de cada coalición, en tanto el IEEBCS emite el acta de cómputo por partido político individual. JUNTOS: PAN 25%, PRI 25%, PRDBCS 30%, PRS 10%, PHBCS 10%. SIGAMOS: MORENA 58%, PT 18%, PVEM 13%, NABCS 11%.<br><b>3. Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio).<br><b>4. Ordenamiento:</b> Los 5 municipios se ordenan de mayor a menor % VEE propio de la figura. Los 3 primeros integran el Bloque ALTO, los 2 últimos el Bloque BAJO. Fundamento: Art. 108 LIPEBCS, Art. 31 Reglamento de Registro de Candidaturas, Art. 17 Lineamientos.<br><b>5. Naturaleza del instrumento:</b> Ejercicio de simulación para la toma de decisiones. No sustituye la determinación oficial de bloques que emita el IEEBCS.</div>
 </div>
 </div>
 </div>
 <div class="footer-autor">
 <b>VICTOR REGALADO HERRERA • PRESIDENTE DEL COMITÉ DIRECTIVO ESTATAL • AUTOR DEL PROGRAMA</b>
-<span>SIMULADOR PRS 2027 - BCS • Fuentes: IEEBCS-CG050, IEEBCS-CG080, Lineamientos de Paridad e Inclusión PLE 2026-2027 • Todos los derechos reservados</span>
+<span>SIMULADOR PRS 2027 - BCS • Fuentes: IEEBCS-CG050, IEEBCS-CG080-OCTUBRE-2026, LIPEBCS, LGPP, LGIPE, Lineamientos de Paridad e Inclusión PLE 2026-2027 • Todos los derechos reservados</span><br>
+<a href="#glosario">📖 Ver Glosario - IEEBCS-CG080</a>
 </div>
 </div>
 <script>
@@ -301,7 +328,6 @@ function entrarPrograma(){
 }
 function enviarPorWhatsapp(){
   if(!ultimoRegistro) return;
-  // CAMBIE ESTE NÚMERO POR EL WHATSAPP OFICIAL DEL PRS - Formato: 5216121234567
   let numeroPRS="5216122009114";
   let msg=`Nuevo registro - Simulador PRS 2027:%0A• Nombre: ${encodeURIComponent(ultimoRegistro.nombre)}%0A• Correo: ${encodeURIComponent(ultimoRegistro.correo)}%0A• Celular: ${encodeURIComponent(ultimoRegistro.telefono)}%0A• Municipio: ${encodeURIComponent(ultimoRegistro.municipio||"No indicado")}%0A• Cargo: ${encodeURIComponent(ultimoRegistro.cargo||"No indicado")}%0A• Fecha: ${encodeURIComponent(ultimoRegistro.fecha)}`;
   window.open(`https://wa.me/${numeroPRS}?text=${msg}`,"_blank");
@@ -324,7 +350,6 @@ function salirPrograma(){
     }
   }catch(e){}
 })();
-
 let figura="COALICIÓN";
 function cambiarFigura(v){
   figura=v;
@@ -346,7 +371,7 @@ function cambiarCargo(){
     exp.innerHTML=`<b>ALCALDÍA - Por MUNICIPIO - 5 municipios. Mínimo 2 mujeres + 2 hombres. 5ta por ALTERNANCIA.</b><br>Fundamento: Art. 106, numeral 5 LIPEBCS - Art. 13 Lineamientos de Paridad PLE 2026-2027.`;
   } else {
     m.style.display="none"; d.style.display="block";
-    exp.innerHTML=`<b>DIPUTACIÓN - Por DISTRITO - 16 distritos. Bloques: Alto / Medio / Bajo. Distritos impares encabezados por mujeres.</b><br>Fundamento: Art. 103 LIPEBCS, Art. 29 Reglamento, Art. 16 y Art. 18 Lineamientos de Paridad PLE 2026-2027.`;
+    exp.innerHTML=`<b>DIPUTACIÓN - Por DISTRITO - 16 distritos. Bloques: Alto / Medio / Bajo. Distritos impares encabezados por mujeres.</b><br>Fundamento: Art. 103 LIPEBCS, Art. 29 Reglamento de Registro de Candidaturas, Art. 16 y Art. 18 Lineamientos de Paridad PLE 2026-2027.`;
     cambiarDistrito();
   }
 }
@@ -360,7 +385,7 @@ function cambiarDistrito(){
   if(dinamicos.includes(d)) texto+=`Distrito Dinámico. Espacio previsto para Acción Afirmativa Indígena. `;
   if(afro.includes(d)) texto+=`Espacio previsto para Acción Afirmativa Afromexicana. `;
   texto+= impar ? `Distrito impar: Encabezado por mujer. ` : `Distrito par. `;
-  texto+=`<b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento.</b>`;
+  texto+=`<b>Fundamento: Art. 20 Lineamientos - Art. 13 Reglamento de Registro de Candidaturas.</b>`;
   el.innerHTML=texto;
 }
 const vee={"Los Cabos":129323,"La Paz":124766,"Comondú":28082,"Mulegé":24604,"Loreto":9177};
@@ -369,20 +394,20 @@ const sigamos={"Los Cabos":60242,"La Paz":61284,"Comondú":16818,"Mulegé":11008
 const votosPartido={
 "PAN":{muni:"JUNTOS", pct:0.25, origen:"Estimación - 25% de JUNTOS"},
 "PRI":{muni:"JUNTOS", pct:0.25, origen:"Estimación - 25% de JUNTOS"},
-"PRD":{muni:"JUNTOS", pct:0.30, origen:"Estimación - 30% de JUNTOS"},
+"PRDBCS":{muni:"JUNTOS", pct:0.30, origen:"Estimación - 30% de JUNTOS"},
 "PRS":{muni:"JUNTOS", pct:0.10, origen:"Estimación - 10% de JUNTOS"},
-"HUMANISTA":{muni:"JUNTOS", pct:0.10, origen:"Estimación - 10% de JUNTOS"},
+"PHBCS":{muni:"JUNTOS", pct:0.10, origen:"Estimación - 10% de JUNTOS"},
 "MORENA":{muni:"SIGAMOS", pct:0.58, origen:"Estimación - 58% de SIGAMOS"},
 "PT":{muni:"SIGAMOS", pct:0.18, origen:"Estimación - 18% de SIGAMOS"},
 "PVEM":{muni:"SIGAMOS", pct:0.13, origen:"Estimación - 13% de SIGAMOS"},
 "NABCS":{muni:"SIGAMOS", pct:0.11, origen:"Estimación - 11% de SIGAMOS"},
 "MC":{directo:{"Los Cabos":7164,"La Paz":7588,"Comondú":5957,"Mulegé":517,"Loreto":138}, origen:"Oficial - Votación propia 2024"},
-"FXM":{directo:{"Los Cabos":8726,"La Paz":2597,"Comondú":559,"Mulegé":1002,"Loreto":62}, origen:"Oficial - Votación propia 2024"},
-"ML":{directo:{"Los Cabos":5569,"La Paz":2201,"Comondú":1112,"Mulegé":0,"Loreto":0}, origen:"Oficial - Votación propia 2024"},
+"FXMBCS":{directo:{"Los Cabos":8726,"La Paz":2597,"Comondú":559,"Mulegé":1002,"Loreto":62}, origen:"Oficial - Votación propia 2024"},
+"MLBCS":{directo:{"Los Cabos":5569,"La Paz":2201,"Comondú":1112,"Mulegé":0,"Loreto":0}, origen:"Oficial - Votación propia 2024"},
 "SOMOS":{directo:{"Los Cabos":0,"La Paz":0,"Comondú":0,"Mulegé":0,"Loreto":0}, nuevo:true, origen:"Sin votación 2024 - Partido nuevo"},
 "PAZ":{directo:{"Los Cabos":0,"La Paz":0,"Comondú":0,"Mulegé":0,"Loreto":0}, nuevo:true, origen:"Sin votación 2024 - Partido nuevo"}
 };
-const partidosLista=["PAN","PRI","PRD","PRS","HUMANISTA","MORENA","PT","PVEM","NABCS","MC","FXM","ML","SOMOS","PAZ"];
+const partidosLista=["PAN","PRI","PRDBCS","PRS","PHBCS","MORENA","PT","PVEM","NABCS","MC","FXMBCS","MLBCS","SOMOS","PAZ"];
 let seleccionados=new Set();
 let bloquesActual=[];
 let generosUsuario={};
@@ -503,7 +528,7 @@ function renderFicha(){
   bloquesActual.forEach(x=>{
     html+=`<tr><td><b>${x.m}</b></td><td>${detalleSuma(x.m)}</td><td><b>${Math.round(x.votos).toLocaleString()}</b></td><td>${vee[x.m].toLocaleString()}</td><td>${Math.round(x.votos).toLocaleString()} / ${vee[x.m].toLocaleString()} = <b>${x.pct.toFixed(2)}%</b></td></tr>`;
   });
-  html+=`</table><div class="small" style="margin-top:8px"><b>Advertencia metodológica:</b> La votación de los partidos que integraron las coaliciones JUNTOS y SIGAMOS en 2024 se presenta con carácter estimativo, en tanto el IEEBCS emite el acta de cómputo por partido político individual. La votación de MC, FXM y ML corresponde a su votación propia oficial. Esta simulación es un instrumento de trabajo para la toma de decisiones y no sustituye la determinación oficial de bloques que emita el IEEBCS.</div></div>`;
+  html+=`</table><div class="small" style="margin-top:8px"><b>Advertencia metodológica:</b> La votación de los partidos que integraron las coaliciones JUNTOS y SIGAMOS en 2024 se presenta con carácter estimativo, en tanto el IEEBCS emite el acta de cómputo por partido político individual. La votación de MC, FXMBCS y MLBCS corresponde a su votación propia oficial. Esta simulación es un instrumento de trabajo para la toma de decisiones y no sustituye la determinación oficial de bloques que emita el IEEBCS.</div></div>`;
   document.getElementById("fichaTrazabilidad").innerHTML=html;
 }
 function cambiarGenero(muni, valor){
@@ -567,7 +592,7 @@ function eventosDelDia(y,m,d){
   if(y==2027 && m==3 && d==3) lista.push({titulo:"APROBACIÓN DE CANDIDATURAS", accion:"Fundamento: Art. 120, párrafo 2 LIPEBCS", tipo:"registro"});
   if(enRango(y,m,d, 2027,3,4, 2027,5,2)) lista.push({titulo:"CAMPAÑA", accion:"Fundamento: Art. 133 LIPEBCS", tipo:"camp"});
   if(enRango(y,m,d, 2027,5,2, 2027,5,6)) lista.push({titulo:"VEDA ELECTORAL", accion:"Prohibido campaña y encuestas. Fundamento: Art. 133, numerales 4 y 6 LIPEBCS", tipo:"veda"});
-  if(y==2027 && m==5 && d==6) lista.push({titulo:"JORNADA ELECTORAL", accion:"Votación. Fundamento: Art. 208 LEGIPE", tipo:"eleccion"});
+  if(y==2027 && m==5 && d==6) lista.push({titulo:"JORNADA ELECTORAL", accion:"Votación. Fundamento: Art. 208 LGIPE", tipo:"eleccion"});
   return lista;
 }
 function tipoPrincipal(y,m,d){let ev=eventosDelDia(y,m,d);if(ev.length==0) return null;if(ev.some(e=>e.tipo=="eleccion")) return "eleccion";if(ev.some(e=>e.tipo=="veda")) return "veda";if(ev.some(e=>e.tipo=="camp")) return "camp";if(ev.some(e=>e.tipo=="registro")) return "registro";if(ev.some(e=>e.tipo=="resolucion")) return "resolucion";if(ev.some(e=>e.tipo=="precamp")) return "precamp";if(ev.some(e=>e.tipo=="convenio")) return "convenio";if(ev.some(e=>e.tipo=="proceso")) return "proceso";return null;}
