@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador PRS 2027 - Baja California Sur</title>
+<title>Programa Electoral PRS 2027 - Baja California Sur</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{margin:0;background:#f2f2f2;color:#222}
@@ -107,7 +107,7 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div id="gate">
 <div class="gate-box">
 <img src="logo-prs.jpg" alt="Logo PRS">
-<h2>SIMULADOR PRS 2027</h2>
+<h2>PROGRAMA ELECTORAL PRS 2027</h2>
 <p><b>Acceso controlado - Partido de Renovación Sudcaliforniana</b><br>Para consultar el programa, registre sus datos de contacto.</p>
 <label>Nombre completo *</label>
 <input type="text" id="regNombre" placeholder="Ejemplo: Juan Pérez López" autocomplete="name">
@@ -121,7 +121,7 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <select id="regCargo"><option value="">Seleccione una opción</option><option>Dirigencia Estatal</option><option>Dirigencia Municipal</option><option>Representante ante IEEBCS</option><option>Regidor / Síndico</option><option>Diputado</option><option>Equipo de Trabajo</option><option>Otro</option></select>
 <div style="text-align:left;margin-top:12px;font-size:13px"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;color:#333;margin:0"><input type="checkbox" id="regAcepta" style="width:18px;height:18px;margin-top:2px"> Acepto el aviso de privacidad. Mis datos serán utilizados únicamente para el registro de acceso a este programa institucional del PRS.</label></div>
 <div id="gateError" style="display:none;color:#dc2626;font-size:13px;font-weight:800;margin-top:10px"></div>
-<button class="btn-entrar" onclick="entrarPrograma()">ENTRAR AL SIMULADOR →</button>
+<button class="btn-entrar" onclick="entrarPrograma()">ENTRAR AL PROGRAMA →</button>
 <button class="btn-wp" id="btnWp" onclick="enviarPorWhatsapp()">📲 ENVIAR MI REGISTRO POR WHATSAPP AL PRS</button>
 <div class="aviso"><b>Aviso de privacidad:</b> Los datos proporcionados serán tratados por el Partido de Renovación Sudcaliforniana exclusivamente para el control de acceso a este programa. No se comparten con terceros. Usted puede solicitar la rectificación o cancelación de sus datos a través de los canales oficiales del partido.</div>
 </div>
@@ -129,41 +129,41 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <div id="appContenido">
 <header>
 <img src="logo-prs.jpg" alt="Logo Partido de Renovación Sudcaliforniana" class="logo">
-<div class="header-sub">SIMULADOR 2027 - ALCALDÍAS Y DIPUTACIONES - BAJA CALIFORNIA SUR</div>
+<div class="header-sub">PROGRAMA ELECTORAL PRS 2027 - ALCALDÍAS Y DIPUTACIONES - BAJA CALIFORNIA SUR</div>
 <a class="btn-revista" href="https://prsbcs.org.mx/revista-digital/" target="_blank">📖 REVISTA DIGITAL</a><br>
-<a class="btn-glosario" href="#glosario">📖 VER GLOSARIO - IEEBCS-CG080</a>
+<a class="btn-glosario" href="#glosario">📖 VER GLOSARIO</a>
 </header>
 <div class="wrap">
 <div id="saludoUsuario"></div>
 
 <div class="card" id="glosario">
-<button class="btn" onclick="document.getElementById('glosarioPanel').classList.toggle('open')">📖 GLOSARIO - ACUERDO IEEBCS-CG080-OCTUBRE-2026 ▼</button>
+<button class="btn" onclick="document.getElementById('glosarioPanel').classList.toggle('open')">📖 GLOSARIO ▼</button>
 <div class="panel" id="glosarioPanel">
-<div class="small">Fuente: Glosario del Acuerdo IEEBCS-CG080-OCTUBRE-2026, Plan y Calendario Integral PLE 2026-2027, aprobado 30 de octubre de 2026. Las siglas de partidos se presentan en el mismo tenor, conforme a la observación del IEEBCS.</div>
+<div class="small">Fuente: Acuerdo IEEBCS-CG080-OCTUBRE-2026, Plan y Calendario Integral PLE 2026-2027, aprobado 30 de octubre de 2026.</div>
 <table>
 <tr><th>Sigla</th><th>Significado</th></tr>
-<tr><td><b>IEEBCS / Instituto</b></td><td>Instituto Estatal Electoral de Baja California Sur</td></tr>
+<tr><td><b>CECCOE</b></td><td>Comisión de Educación Cívica, Capacitación y Organización Electoral</td></tr>
 <tr><td><b>CG</b></td><td>Consejo General del Instituto Estatal Electoral de Baja California Sur</td></tr>
-<tr><td><b>LIPEBCS</b></td><td>Ley de Instituciones y Procedimientos Electorales del Estado de Baja California Sur</td></tr>
+<tr><td><b>COE</b></td><td>Comisión de Organización Electoral</td></tr>
+<tr><td><b>CONÓCELES</b></td><td>Sistema de información de candidaturas para el PLE 2026-2027</td></tr>
+<tr><td><b>Constitución Local</b></td><td>Constitución Política del Estado Libre y Soberano de Baja California Sur</td></tr>
+<tr><td><b>CPEUM</b></td><td>Constitución Política de los Estados Unidos Mexicanos</td></tr>
+<tr><td><b>DEPPP</b></td><td>Dirección Ejecutiva de Prerrogativas y Partidos Políticos</td></tr>
+<tr><td><b>IEEBCS / Instituto</b></td><td>Instituto Estatal Electoral de Baja California Sur</td></tr>
 <tr><td><b>LGIPE</b></td><td>Ley General de Instituciones y Procedimientos Electorales</td></tr>
 <tr><td><b>LGPP</b></td><td>Ley General de Partidos Políticos</td></tr>
-<tr><td><b>CPEUM</b></td><td>Constitución Política de los Estados Unidos Mexicanos</td></tr>
-<tr><td><b>Constitución Local</b></td><td>Constitución Política del Estado Libre y Soberano de Baja California Sur</td></tr>
-<tr><td><b>RE / Reglamento de Elecciones</b></td><td>Reglamento de Elecciones del Instituto Nacional Electoral</td></tr>
-<tr><td><b>RIIEEBCS / Reglamento Interior</b></td><td>Reglamento Interior del Instituto Estatal Electoral de Baja California Sur</td></tr>
-<tr><td><b>Reglamento de Registro de Candidaturas</b></td><td>Reglamento de Registro de Candidaturas vigente al 12/10/2026, citado en el Acuerdo 80</td></tr>
+<tr><td><b>LIPEBCS</b></td><td>Ley de Instituciones y Procedimientos Electorales del Estado de Baja California Sur</td></tr>
 <tr><td><b>Lineamientos</b></td><td>Lineamientos de Paridad e Inclusión PLE 2026-2027</td></tr>
-<tr><td><b>COE</b></td><td>Comisión de Organización Electoral</td></tr>
-<tr><td><b>CECCOE</b></td><td>Comisión de Educación Cívica, Capacitación y Organización Electoral</td></tr>
-<tr><td><b>DEPPP</b></td><td>Dirección Ejecutiva de Prerrogativas y Partidos Políticos</td></tr>
 <tr><td><b>MR</b></td><td>Principio de asignación por Mayoría Relativa</td></tr>
-<tr><td><b>RP</b></td><td>Principio de asignación por Representación Proporcional</td></tr>
-<tr><td><b>PREP</b></td><td>Programa de Resultados Electorales Preliminares</td></tr>
 <tr><td><b>OPLE</b></td><td>Organismo Público Local Electoral</td></tr>
-<tr><td><b>CONÓCELES</b></td><td>Sistema de información de candidaturas para el PLE 2026-2027</td></tr>
+<tr><td><b>PREP</b></td><td>Programa de Resultados Electorales Preliminares</td></tr>
+<tr><td><b>RE / Reglamento de Elecciones</b></td><td>Reglamento de Elecciones del Instituto Nacional Electoral</td></tr>
+<tr><td><b>Reglamento de Registro de Candidaturas</b></td><td>Reglamento de Registro de Candidaturas vigente al 12/10/2026, citado en el Acuerdo 80</td></tr>
+<tr><td><b>RIIEEBCS / Reglamento Interior</b></td><td>Reglamento Interior del Instituto Estatal Electoral de Baja California Sur</td></tr>
+<tr><td><b>RP</b></td><td>Principio de asignación por Representación Proporcional</td></tr>
 </table>
-<div class="fund"><b>Partidos políticos - Siglado en el mismo tenor:</b><br>
-<b>PAN</b> Partido Acción Nacional | <b>PRI</b> Partido Revolucionario Institucional | <b>PRDBCS</b> Partido de la Revolución Democrática Baja California Sur | <b>PT</b> Partido del Trabajo | <b>PVEM</b> Partido Verde Ecologista de México | <b>MC</b> Movimiento Ciudadano | <b>MORENA</b> Movimiento de Regeneración Nacional | <b>PRS</b> Partido de Renovación Sudcaliforniana | <b>PHBCS</b> Partido Humanista de Baja California Sur | <b>MLBCS</b> Movimiento Laborista Baja California Sur | <b>FXMBCS</b> Fuerza por México Baja California Sur | <b>NABCS</b> Nueva Alianza Baja California Sur | <b>SOMOS</b> Partido Somos - Nuevo registro | <b>PAZ</b> Partido Paz - Nuevo registro
+<div class="fund"><b>Partidos políticos:</b><br>
+<b>FXMBCS</b> Fuerza por México Baja California Sur | <b>MC</b> Movimiento Ciudadano | <b>MLBCS</b> Movimiento Laborista Baja California Sur | <b>MORENA</b> Movimiento de Regeneración Nacional | <b>NABCS</b> Nueva Alianza Baja California Sur | <b>PAN</b> Partido Acción Nacional | <b>PAZ</b> Partido Paz - Nuevo registro | <b>PHBCS</b> Partido Humanista de Baja California Sur | <b>PRDBCS</b> Partido de la Revolución Democrática Baja California Sur | <b>PRI</b> Partido Revolucionario Institucional | <b>PRS</b> Partido de Renovación Sudcaliforniana | <b>PT</b> Partido del Trabajo | <b>PVEM</b> Partido Verde Ecologista de México | <b>SOMOS</b> Partido Somos - Nuevo registro
 </div>
 </div>
 </div>
@@ -186,7 +186,7 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <option value="COALICIÓN">1 = COALICIÓN - Todos en un solo recuadro - Con compromisos posteriores</option>
 <option value="CANDIDATURA COMÚN">2 = CANDIDATURA COMÚN - Todos en un solo recuadro - EN PUERTA</option>
 </select>
-<div class="info-azul" id="explicaFigura"><b>CANDIDATURA COMÚN - EN PUERTA - LIPEBCS Art. 3:</b> SIN mediar coalición. NO hay compromisos posteriores. UN SOLO RECUADRO. Cada partido conserva SU plataforma. <b>Nota:</b> Por confirmar: Iniciativa para eliminarla, aún no aprobada.</div>
+<div class="info-azul" id="explicaFigura"><b>CANDIDATURA COMÚN - LIPEBCS Art. 3:</b> Sin mediar coalición. Sin compromisos posteriores. Un solo recuadro. Cada partido conserva su plataforma.</div>
 <span class="paso-label">1. ¿Alcaldía o Diputación?</span>
 <select id="cargo" onchange="cambiarCargo()">
 <option value="ALCALDIA">ALCALDÍA - Por MUNICIPIO - 5 municipios</option>
@@ -289,14 +289,14 @@ td.ok{background:#e6ffe6} td.obs{background:#fff7cc} td.mal{background:#ffe0e0}
 <b>La Paz:</b> JUNTOS 51,096 - SIGAMOS 61,284 - MC 7,588 - FXMBCS 2,597 - MLBCS 2,201 - NO REG 96 - NULOS 3,856 - TOTAL 128,718 - <b>VEE 124,766</b><br>
 <b>Los Cabos:</b> JUNTOS 47,622 - SIGAMOS 60,242 - MC 7,164 - FXMBCS 8,726 - MLBCS 5,569 - NO REG 146 - NULOS 4,503 - TOTAL 133,972 - <b>VEE 129,323</b>
 </div>
-<div class="warn"><b>Nota metodológica - Lectura obligatoria para la presentación:</b><br><b>1. Dato oficial:</b> Votación por coalición 2024 (JUNTOS y SIGAMOS) y votación propia de MC, FXMBCS y MLBCS. Fuente: Actas de cómputo y Matriz Original del ejercicio de bloques de competitividad.<br><b>2. Dato estimativo de trabajo:</b> Distribución por partido al interior de cada coalición, en tanto el IEEBCS emite el acta de cómputo por partido político individual. JUNTOS: PAN 25%, PRI 25%, PRDBCS 30%, PRS 10%, PHBCS 10%. SIGAMOS: MORENA 58%, PT 18%, PVEM 13%, NABCS 11%.<br><b>3. Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio).<br><b>4. Ordenamiento:</b> Los 5 municipios se ordenan de mayor a menor % VEE propio de la figura. Los 3 primeros integran el Bloque ALTO, los 2 últimos el Bloque BAJO. Fundamento: Art. 108 LIPEBCS, Art. 31 Reglamento de Registro de Candidaturas, Art. 17 Lineamientos.<br><b>5. Naturaleza del instrumento:</b> Ejercicio de simulación para la toma de decisiones. No sustituye la determinación oficial de bloques que emita el IEEBCS.</div>
+<div class="warn"><b>Nota metodológica:</b><br><b>1. Dato oficial:</b> Votación por coalición 2024 (JUNTOS y SIGAMOS) y votación propia de MC, FXMBCS y MLBCS. Fuente: Actas de cómputo y Matriz Original del ejercicio de bloques de competitividad.<br><b>2. Dato estimativo de trabajo:</b> Distribución por partido al interior de cada coalición, en tanto el IEEBCS emite el acta de cómputo por partido político individual. JUNTOS: PAN 25%, PRI 25%, PRDBCS 30%, PRS 10%, PHBCS 10%. SIGAMOS: MORENA 58%, PT 18%, PVEM 13%, NABCS 11%.<br><b>3. Fórmula:</b> % VEE = (Suma de la votación de los partidos seleccionados en el municipio) / (Votación Válida Emitida del municipio).<br><b>4. Ordenamiento:</b> Los 5 municipios se ordenan de mayor a menor % VEE propio de la figura. Los 3 primeros integran el Bloque ALTO, los 2 últimos el Bloque BAJO. Fundamento: Art. 108 LIPEBCS, Art. 31 Reglamento de Registro de Candidaturas, Art. 17 Lineamientos.<br><b>5. Naturaleza del instrumento:</b> Ejercicio de simulación para la toma de decisiones. No sustituye la determinación oficial de bloques que emita el IEEBCS.</div>
 </div>
 </div>
 </div>
 <div class="footer-autor">
 <b>VICTOR REGALADO HERRERA • PRESIDENTE DEL COMITÉ DIRECTIVO ESTATAL • AUTOR DEL PROGRAMA</b>
-<span>SIMULADOR PRS 2027 - BCS • Fuentes: IEEBCS-CG050, IEEBCS-CG080-OCTUBRE-2026, LIPEBCS, LGPP, LGIPE, Lineamientos de Paridad e Inclusión PLE 2026-2027 • Todos los derechos reservados</span><br>
-<a href="#glosario">📖 Ver Glosario - IEEBCS-CG080</a>
+<span>PROGRAMA ELECTORAL PRS 2027 - BCS • Fuentes: IEEBCS-CG050, IEEBCS-CG080-OCTUBRE-2026, LIPEBCS, LGPP, LGIPE, Lineamientos de Paridad e Inclusión PLE 2026-2027 • Todos los derechos reservados</span><br>
+<a href="#glosario">📖 Ver Glosario</a>
 </div>
 </div>
 <script>
@@ -329,7 +329,7 @@ function entrarPrograma(){
 function enviarPorWhatsapp(){
   if(!ultimoRegistro) return;
   let numeroPRS="5216122009114";
-  let msg=`Nuevo registro - Simulador PRS 2027:%0A• Nombre: ${encodeURIComponent(ultimoRegistro.nombre)}%0A• Correo: ${encodeURIComponent(ultimoRegistro.correo)}%0A• Celular: ${encodeURIComponent(ultimoRegistro.telefono)}%0A• Municipio: ${encodeURIComponent(ultimoRegistro.municipio||"No indicado")}%0A• Cargo: ${encodeURIComponent(ultimoRegistro.cargo||"No indicado")}%0A• Fecha: ${encodeURIComponent(ultimoRegistro.fecha)}`;
+  let msg=`Nuevo registro - Programa Electoral PRS 2027:%0A• Nombre: ${encodeURIComponent(ultimoRegistro.nombre)}%0A• Correo: ${encodeURIComponent(ultimoRegistro.correo)}%0A• Celular: ${encodeURIComponent(ultimoRegistro.telefono)}%0A• Municipio: ${encodeURIComponent(ultimoRegistro.municipio||"No indicado")}%0A• Cargo: ${encodeURIComponent(ultimoRegistro.cargo||"No indicado")}%0A• Fecha: ${encodeURIComponent(ultimoRegistro.fecha)}`;
   window.open(`https://wa.me/${numeroPRS}?text=${msg}`,"_blank");
 }
 function salirPrograma(){
@@ -357,7 +357,7 @@ function cambiarFigura(v){
   if(v==="COALICIÓN"){
     el.innerHTML=`<b>COALICIÓN - LIPEBCS Art. 86, numeral 1, fracción VII, inciso a):</b> Unión temporal mediante convenio. Postulación de las mismas candidaturas. Plazo para presentar convenio: <b>01 DIC 2026 - 04 ENE 2027</b>. Fundamento: Arts. 87, 88, 91, 92 LGPP.`;
   } else {
-    el.innerHTML=`<b>CANDIDATURA COMÚN - EN PUERTA - LIPEBCS Art. 3:</b> SIN mediar coalición. NO hay compromisos posteriores. UN SOLO RECUADRO. Cada partido conserva SU plataforma. Plazo para presentar convenio: <b>01 DIC 2026 - 16 MAR 2027</b>. Fundamento: Art. 186, numeral 1 LIPEBCS. <b>Nota:</b> Por confirmar: Iniciativa para eliminarla, aún no aprobada.`;
+    el.innerHTML=`<b>CANDIDATURA COMÚN - LIPEBCS Art. 3:</b> Sin mediar coalición. Sin compromisos posteriores. Un solo recuadro. Cada partido conserva su plataforma. Plazo para presentar convenio: <b>01 DIC 2026 - 16 MAR 2027</b>. Fundamento: Art. 186, numeral 1 LIPEBCS.`;
   }
   validarNuevos();
 }
